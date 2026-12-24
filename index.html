@@ -703,7 +703,7 @@
 
   <script>
     const CONFIG = {
-      API_BASE_URL: 'http://nodecp.zyrostore.id:3196',
+      API_BASE_URL: '',
       CODE_DURATION_SECONDS: 60
     };
 
@@ -996,7 +996,7 @@
     btnCheckStatus.addEventListener('click', async () => {
       showToast('Mengecek status koneksi...');
       try {
-        const res = await fetch(`${CONFIG.API_BASE_URL}/api/status/${state.phone}`);
+        const res = await fetch(`${CONFIG.API_BASE_URL}/api/status?phone=${state.phone}`);
         const data = await res.json();
         if (data.connected) {
           goToPage(3);
@@ -1004,7 +1004,7 @@
           showToast('Belum terhubung, pastikan kode sudah dimasukkan di WA');
         }
       } catch (e) {
-        goToPage(3);
+        showToast('Gagal mengecek status, coba lagi');
       }
     });
 
