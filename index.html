@@ -29,133 +29,68 @@
     };
   </script>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
+      margin: 0; padding: 0; min-height: 100vh;
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(135deg, #ffe4e6 0%, #fff5f5 50%, #fce7f3 100%);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      color: #1f2937;
-      overflow-x: hidden;
+      display: flex; justify-content: center; align-items: flex-start;
+      color: #1f2937; overflow-x: hidden;
     }
 
     .app-shell {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
+      position: relative; width: 100%; max-width: 430px; min-height: 100vh;
       background:
         radial-gradient(circle at 85% 15%, rgba(255, 30, 56, 0.10) 0%, transparent 40%),
         radial-gradient(circle at 10% 75%, rgba(225, 29, 72, 0.08) 0%, transparent 45%),
         linear-gradient(180deg, #FFFFFF 0%, #FFF7F7 55%, #FFFFFF 100%);
       box-shadow: 0 25px 60px -15px rgba(225, 29, 72, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.8);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      overflow: hidden; display: flex; flex-direction: column;
     }
 
     .halftone {
-      position: absolute;
-      width: 110px;
-      height: 70px;
+      position: absolute; width: 110px; height: 70px;
       background-image: radial-gradient(#f43f5e 1.6px, transparent 1.6px);
-      background-size: 11px 11px;
-      opacity: 0.22;
-      pointer-events: none;
-      z-index: 0;
+      background-size: 11px 11px; opacity: 0.22; pointer-events: none; z-index: 0;
     }
 
-    .sparkle {
-      position: absolute;
-      pointer-events: none;
-      z-index: 2;
-      animation: twinkle 2.8s ease-in-out infinite;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.5; }
-      50% { transform: scale(1.15) rotate(12deg); opacity: 1; }
-    }
+    .sparkle { position: absolute; pointer-events: none; z-index: 2; animation: twinkle 2.8s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.5; } 50% { transform: scale(1.15) rotate(12deg); opacity: 1; } }
 
     .glass-panel {
       background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      border-radius: 26px;
-      box-shadow:
-        0 20px 45px -12px rgba(225, 29, 72, 0.18),
-        0 4px 16px rgba(0, 0, 0, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
-      position: relative;
-      z-index: 10;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.95); border-radius: 26px;
+      box-shadow: 0 20px 45px -12px rgba(225, 29, 72, 0.18), 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1);
+      position: relative; z-index: 10;
     }
 
     .btn-glossy-red {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: linear-gradient(180deg, #FF3B53 0%, #E11D48 55%, #BE123C 100%);
-      box-shadow:
-        0 10px 24px -6px rgba(225, 29, 72, 0.55),
-        inset 0 2px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -3px 2px rgba(136, 19, 55, 0.35);
+      box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.55), inset 0 2px 1px rgba(255, 255, 255, 0.45), inset 0 -3px 2px rgba(136, 19, 55, 0.35);
       border: 1.5px solid #ff6b81;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
     }
     .btn-glossy-red::before {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 8%;
-      right: 8%;
-      height: 40%;
+      content: ''; position: absolute; top: 2px; left: 8%; right: 8%; height: 40%;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border-radius: 999px;
-      pointer-events: none;
+      border-radius: 999px; pointer-events: none;
     }
-    .btn-glossy-red:active {
-      transform: scale(0.96);
-      box-shadow: 0 4px 12px -2px rgba(225, 29, 72, 0.45);
-    }
+    .btn-glossy-red:active { transform: scale(0.96); box-shadow: 0 4px 12px -2px rgba(225, 29, 72, 0.45); }
 
     .btn-outline-red {
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid #fecdd3;
-      color: #E11D48;
+      background: rgba(255, 255, 255, 0.92); border: 2px solid #fecdd3; color: #E11D48;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    .btn-outline-red:hover {
-      background: #fff1f2;
-      border-color: #fb7185;
-    }
-    .btn-outline-red:active {
-      transform: scale(0.96);
-    }
+    .btn-outline-red:hover { background: #fff1f2; border-color: #fb7185; }
+    .btn-outline-red:active { transform: scale(0.96); }
 
-    .hero-img-wrap {
-      position: absolute;
-      right: -12px;
-      top: -8px;
-      width: 58%;
-      max-width: 245px;
-      z-index: 8;
-      pointer-events: none;
-      user-select: none;
-    }
-
+    .hero-img-wrap { position: absolute; right: -12px; top: -8px; width: 58%; max-width: 245px; z-index: 8; pointer-events: none; user-select: none; }
     .hero-img {
-      width: 100%;
-      height: auto;
-      display: block;
+      width: 100%; height: auto; display: block;
       filter: drop-shadow(0 12px 24px rgba(225, 29, 72, 0.18));
       -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
       mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
@@ -163,171 +98,48 @@
     }
 
     .joycon-aura {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      right: 14px;
-      bottom: 18px;
-      border-radius: 50%;
+      position: absolute; width: 120px; height: 120px; right: 14px; bottom: 18px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 30, 56, 0.55) 0%, rgba(255, 30, 56, 0) 70%);
-      z-index: -1;
-      pointer-events: none;
-      animation: joyconPulse 1.5s ease-in-out infinite;
-      will-change: transform, opacity;
+      z-index: -1; pointer-events: none; animation: joyconPulse 1.5s ease-in-out infinite;
     }
+    @keyframes joyconPulse { 0%, 100% { transform: scale(0.9); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 0.85; } }
+    .state-code .joycon-aura { animation: joyconPulse 0.85s ease-in-out infinite; background: radial-gradient(circle, rgba(255, 30, 56, 0.85) 0%, rgba(255, 30, 56, 0) 72%); }
 
-    @keyframes joyconPulse {
-      0%, 100% { transform: scale(0.9); opacity: 0.4; }
-      50% { transform: scale(1.25); opacity: 0.85; }
-    }
+    @keyframes heroFloat { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -10px, 0); } }
+    .hero-float { animation: heroFloat 3s ease-in-out infinite; }
+    .hero-parallax { transition: transform 0.18s ease-out; }
+    .hero-excited { transform: translate3d(0, -12px, 0) rotate(-3deg) scale(1.04); filter: drop-shadow(0 16px 28px rgba(255, 30, 56, 0.35)); }
 
-    .state-code .joycon-aura {
-      animation: joyconPulse 0.85s ease-in-out infinite;
-      background: radial-gradient(circle, rgba(255, 30, 56, 0.85) 0%, rgba(255, 30, 56, 0) 72%);
-    }
+    .chibi-tengkurep-wrap { position: absolute; top: -82px; left: 20px; width: 135px; z-index: 30; pointer-events: none; user-select: none; }
+    .chibi-tengkurep-img { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12)); }
+    @keyframes chibiWobble { 0%, 100% { transform: rotate(-1.5deg) translate3d(0, 0px, 0); } 50% { transform: rotate(2.5deg) translate3d(0, -3px, 0); } }
+    .chibi-top-anim { animation: chibiWobble 2.8s ease-in-out 0.5s infinite; transform-origin: center bottom; }
 
-    @keyframes heroFloat {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -10px, 0); }
-    }
-    .hero-float {
-      animation: heroFloat 3s ease-in-out infinite;
-      will-change: transform;
-    }
+    .chibi-jinjing-wrap { position: absolute; left: -14px; top: 56px; width: 78px; z-index: 30; pointer-events: none; user-select: none; transform: rotate(-4deg); }
+    .chibi-jinjing-img { width: 100%; height: auto; display: block; clip-path: none; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14)); }
+    @keyframes chibiSway { 0%, 100% { transform: rotate(-4deg) translate3d(0, 0px, 0); } 50% { transform: rotate(1deg) translate3d(2px, 0px, 0); } }
+    .chibi-side-anim { animation: chibiSway 2.4s ease-in-out infinite; transform-origin: right center; }
 
-    .hero-parallax {
-      transition: transform 0.18s ease-out;
-      will-change: transform;
-    }
+    @keyframes chibiHappy { 0%, 100% { transform: rotate(-6deg) translate3d(0, 0px, 0) scale(1.05); } 50% { transform: rotate(4deg) translate3d(0, -6px, 0) scale(1.08); } }
+    .chibi-happy { animation: chibiHappy 0.45s ease-in-out infinite !important; }
 
-    .hero-excited {
-      transform: translate3d(0, -12px, 0) rotate(-3deg) scale(1.04);
-      filter: drop-shadow(0 16px 28px rgba(255, 30, 56, 0.35));
-    }
+    @keyframes panelShake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-8px); } 30% { transform: translateX(8px); } 45% { transform: translateX(-6px); } 60% { transform: translateX(6px); } 75% { transform: translateX(-3px); } 90% { transform: translateX(3px); } }
+    .shake { animation: panelShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 
-    .chibi-tengkurep-wrap {
-      position: absolute;
-      top: -86px;
-      left: 16px;
-      width: 135px;
-      z-index: 30;
-      pointer-events: none;
-      user-select: none;
-    }
-    .chibi-tengkurep-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
-    }
+    @keyframes popIn { 0% { transform: scale(0.65); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .pop-in { animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
 
-    @keyframes chibiWobble {
-      0%, 100% { transform: rotate(-1.5deg) translate3d(0, 0px, 0); }
-      50% { transform: rotate(2.5deg) translate3d(0, -3px, 0); }
-    }
-    .chibi-top-anim {
-      animation: chibiWobble 2.8s ease-in-out 0.5s infinite;
-      transform-origin: center bottom;
-      will-change: transform;
-    }
+    @keyframes pageFadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .page-enter { animation: pageFadeUp 0.35s ease-out forwards; }
 
-    .chibi-jinjing-wrap {
-      position: absolute;
-      left: -46px;
-      top: 48px;
-      width: 96px;
-      z-index: 30;
-      pointer-events: none;
-      user-select: none;
-      transform: rotate(-6deg);
-    }
-    .chibi-jinjing-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      clip-path: inset(16% 0% 0% 0%);
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-spin { animation: spin 0.75s linear infinite; }
 
-    @keyframes chibiSway {
-      0%, 100% { transform: rotate(-6deg) translate3d(0, 0px, 0); }
-      50% { transform: rotate(-1deg) translate3d(2px, 0px, 0); }
-    }
-    .chibi-side-anim {
-      animation: chibiSway 2.4s ease-in-out infinite;
-      transform-origin: right center;
-      will-change: transform;
-    }
+    .confetti-piece { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 3px; z-index: 9999; pointer-events: none; animation: confettiFall 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+    @keyframes confettiFall { 0% { transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotateZ(540deg) rotateX(360deg); opacity: 0; } }
 
-    @keyframes chibiHappy {
-      0%, 100% { transform: rotate(-8deg) translate3d(0, 0px, 0) scale(1.05); }
-      50% { transform: rotate(4deg) translate3d(0, -6px, 0) scale(1.08); }
-    }
-    .chibi-happy {
-      animation: chibiHappy 0.45s ease-in-out infinite !important;
-    }
-
-    @keyframes panelShake {
-      0%, 100% { transform: translateX(0); }
-      15% { transform: translateX(-8px); }
-      30% { transform: translateX(8px); }
-      45% { transform: translateX(-6px); }
-      60% { transform: translateX(6px); }
-      75% { transform: translateX(-3px); }
-      90% { transform: translateX(3px); }
-    }
-    .shake {
-      animation: panelShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.65); opacity: 0; }
-      70% { transform: scale(1.08); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .pop-in {
-      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    @keyframes pageFadeUp {
-      from { opacity: 0; transform: translate3d(0, 14px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .page-enter {
-      animation: pageFadeUp 0.35s ease-out forwards;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .loader-spin {
-      animation: spin 0.75s linear infinite;
-    }
-
-    .confetti-piece {
-      position: fixed;
-      top: -12px;
-      width: 9px;
-      height: 14px;
-      border-radius: 3px;
-      z-index: 9999;
-      pointer-events: none;
-      animation: confettiFall 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-    @keyframes confettiFall {
-      0% { transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg); opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotateZ(540deg) rotateX(360deg); opacity: 0; }
-    }
-
-    @keyframes checkPop {
-      0% { transform: scale(0.4); opacity: 0; }
-      60% { transform: scale(1.16); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .check-pop {
-      animation: checkPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
+    @keyframes checkPop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.16); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .check-pop { animation: checkPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
   </style>
 </head>
 <body>
@@ -669,30 +481,13 @@
         <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <div class="space-y-2 text-xs">
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2">
-          <span class="font-extrabold text-brand-red">.menu</span>
-          <span class="text-slate-600 font-medium">Tampilkan menu utama</span>
-        </div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2">
-          <span class="font-extrabold text-brand-red">.allmenu</span>
-          <span class="text-slate-600 font-medium">Lihat semua fitur lengkap</span>
-        </div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2">
-          <span class="font-extrabold text-brand-red">.sticker</span>
-          <span class="text-slate-600 font-medium">Ubah foto/video jadi stiker</span>
-        </div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2">
-          <span class="font-extrabold text-brand-red">.ai</span>
-          <span class="text-slate-600 font-medium">Tanya jawab AI cepat</span>
-        </div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2">
-          <span class="font-extrabold text-brand-red">.ping</span>
-          <span class="text-slate-600 font-medium">Cek kecepatan respon bot</span>
-        </div>
+        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.menu</span><span class="text-slate-600 font-medium">Tampilkan menu utama</span></div>
+        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.allmenu</span><span class="text-slate-600 font-medium">Lihat semua fitur lengkap</span></div>
+        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.sticker</span><span class="text-slate-600 font-medium">Ubah foto/video jadi stiker</span></div>
+        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.ai</span><span class="text-slate-600 font-medium">Tanya jawab AI cepat</span></div>
+        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.ping</span><span class="text-slate-600 font-medium">Cek kecepatan respon bot</span></div>
       </div>
-      <button id="btnModalOk" type="button" class="btn-glossy-red w-full mt-4 py-2.5 rounded-full text-white font-display font-black italic text-lg tracking-wider cursor-pointer">
-        SIAP, GAS!
-      </button>
+      <button id="btnModalOk" type="button" class="btn-glossy-red w-full mt-4 py-2.5 rounded-full text-white font-display font-black italic text-lg tracking-wider cursor-pointer">SIAP, GAS!</button>
     </div>
   </div>
 
@@ -707,13 +502,7 @@
       CODE_DURATION_SECONDS: 60
     };
 
-    let state = {
-      currentPage: 1,
-      phone: '',
-      pairingCode: '',
-      timer: CONFIG.CODE_DURATION_SECONDS,
-      timerInterval: null
-    };
+    let state = { currentPage: 1, phone: '', pairingCode: '', timer: CONFIG.CODE_DURATION_SECONDS, timerInterval: null };
 
     const appEl = document.getElementById('app');
     const heroCopyContainer = document.getElementById('heroCopyContainer');
@@ -721,11 +510,9 @@
     const heroImg = document.getElementById('heroImg');
     const chibiHugging = document.getElementById('chibiHugging');
     const glassPanel = document.getElementById('glassPanel');
-
     const page1 = document.getElementById('page1');
     const page2 = document.getElementById('page2');
     const page3 = document.getElementById('page3');
-
     const waInput = document.getElementById('waInput');
     const errorMsg = document.getElementById('errorMsg');
     const errorText = document.getElementById('errorText');
@@ -733,7 +520,6 @@
     const btnReqIcon = document.getElementById('btnReqIcon');
     const btnReqLoader = document.getElementById('btnReqLoader');
     const btnReqText = document.getElementById('btnReqText');
-
     const displayNumberP2 = document.getElementById('displayNumberP2');
     const pairingCodeText = document.getElementById('pairingCodeText');
     const timerInline = document.getElementById('timerInline');
@@ -742,14 +528,12 @@
     const copyCodeBox = document.getElementById('copyCodeBox');
     const btnRegenerate = document.getElementById('btnRegenerate');
     const btnCheckStatus = document.getElementById('btnCheckStatus');
-
     const displayNumberP3 = document.getElementById('displayNumberP3');
     const btnOpenMenu = document.getElementById('btnOpenMenu');
     const btnRestart = document.getElementById('btnRestart');
     const menuModal = document.getElementById('menuModal');
     const btnCloseModal = document.getElementById('btnCloseModal');
     const btnModalOk = document.getElementById('btnModalOk');
-
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
 
@@ -765,92 +549,54 @@
             Hubungkan WhatsApp kamu <span class="text-brand-red font-extrabold">jadi bot</span> dalam hitungan detik.
           </p>
           <div class="flex items-center gap-3 mt-3">
-            <div class="flex flex-col items-center">
-              <div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">⚡</div>
-              <span class="text-[9px] font-bold text-slate-600 mt-1">Instan</span>
-            </div>
-            <div class="flex flex-col items-center">
-              <div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">🛡️</div>
-              <span class="text-[9px] font-bold text-slate-600 mt-1">Aman</span>
-            </div>
-            <div class="flex flex-col items-center">
-              <div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">🎧</div>
-              <span class="text-[9px] font-bold text-slate-600 mt-1">24/7 Online</span>
-            </div>
-          </div>
-        `;
+            <div class="flex flex-col items-center"><div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">⚡</div><span class="text-[9px] font-bold text-slate-600 mt-1">Instan</span></div>
+            <div class="flex flex-col items-center"><div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">🛡️</div><span class="text-[9px] font-bold text-slate-600 mt-1">Aman</span></div>
+            <div class="flex flex-col items-center"><div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">🎧</div><span class="text-[9px] font-bold text-slate-600 mt-1">24/7 Online</span></div>
+          </div>`;
       } else if (page === 2) {
         heroCopyContainer.innerHTML = `
           <h1 class="font-display font-black italic uppercase leading-[0.86] tracking-tight">
             <span class="block text-[33px] text-slate-900">PAIRING CODE</span>
             <span class="block text-[64px] text-brand-red leading-[0.8]">LU</span>
           </h1>
-          <p class="text-[11px] font-semibold text-slate-600 mt-2">
-            Code pairing kamu <span class="text-brand-red font-extrabold">sudah siap!</span>
-          </p>
+          <p class="text-[11px] font-semibold text-slate-600 mt-2">Code pairing kamu <span class="text-brand-red font-extrabold">sudah siap!</span></p>
           <div class="inline-flex items-center gap-1.5 mt-2 bg-white/90 border border-rose-200 rounded-full px-2.5 py-1 shadow-sm">
             <span class="text-brand-red text-xs">🕒</span>
             <span class="text-[10.5px] font-bold text-slate-700">Code berlaku <strong id="timerPill" class="text-brand-red">${state.timer} detik</strong></span>
-          </div>
-        `;
+          </div>`;
       } else if (page === 3) {
         heroCopyContainer.innerHTML = `
           <h1 class="font-display font-black italic uppercase leading-[0.86] tracking-tight">
             <span class="block text-[32px] text-slate-900">BOT BERHASIL</span>
             <span class="block text-[54px] text-brand-red leading-[0.82]">AKTIF</span>
           </h1>
-          <p class="text-[10.5px] font-semibold text-slate-600 mt-2 leading-snug pr-1">
-            Selamat! Nomor WhatsApp kamu <span class="text-brand-red font-extrabold">sudah terhubung</span> dan siap digunakan.
-          </p>
+          <p class="text-[10.5px] font-semibold text-slate-600 mt-2 leading-snug pr-1">Selamat! Nomor WhatsApp kamu <span class="text-brand-red font-extrabold">sudah terhubung</span> dan siap digunakan.</p>
           <div class="mt-2.5 flex items-center justify-start pl-3">
             <div class="check-pop relative w-14 h-14 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-400/50 border-2 border-white">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-              </svg>
-              <span class="absolute -top-2 -right-2 w-2.5 h-1 bg-rose-500 rounded-full -rotate-45"></span>
-              <span class="absolute -top-2 -left-2 w-2.5 h-1 bg-emerald-400 rounded-full rotate-45"></span>
-              <span class="absolute -bottom-2 -right-2 w-2.5 h-1 bg-emerald-400 rounded-full rotate-45"></span>
-              <span class="absolute -bottom-2 -left-2 w-2.5 h-1 bg-rose-500 rounded-full -rotate-45"></span>
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
-          </div>
-        `;
+          </div>`;
       }
     }
 
     function goToPage(num) {
       state.currentPage = num;
       appEl.classList.toggle('state-code', num === 2);
-
-      page1.classList.add('hidden');
-      page2.classList.add('hidden');
-      page3.classList.add('hidden');
-
+      page1.classList.add('hidden'); page2.classList.add('hidden'); page3.classList.add('hidden');
       renderHeroCopy(num);
-
-      if (num === 1) {
-        stopTimer();
-        page1.classList.remove('hidden');
-        page1.classList.add('page-enter');
-      } else if (num === 2) {
-        displayNumberP2.textContent = state.phone;
-        pairingCodeText.textContent = state.pairingCode;
-        copyCodeBox.classList.remove('pop-in');
-        void copyCodeBox.offsetWidth;
-        copyCodeBox.classList.add('pop-in');
-        page2.classList.remove('hidden');
-        page2.classList.add('page-enter');
-        startTimer();
+      if (num === 1) { stopTimer(); page1.classList.remove('hidden'); page1.classList.add('page-enter'); }
+      else if (num === 2) {
+        displayNumberP2.textContent = state.phone; pairingCodeText.textContent = state.pairingCode;
+        copyCodeBox.classList.remove('pop-in'); void copyCodeBox.offsetWidth; copyCodeBox.classList.add('pop-in');
+        page2.classList.remove('hidden'); page2.classList.add('page-enter'); startTimer();
       } else if (num === 3) {
-        stopTimer();
-        displayNumberP3.textContent = state.phone;
-        page3.classList.remove('hidden');
-        page3.classList.add('page-enter');
-        launchConfetti();
+        stopTimer(); displayNumberP3.textContent = state.phone;
+        page3.classList.remove('hidden'); page3.classList.add('page-enter'); launchConfetti();
       }
     }
 
     async function requestPairingFromServer(phone) {
-      const res = await fetch(`${CONFIG.API_BASE_URL}/api/pair`, {
+      const res = await fetch('/api/pair', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone })
@@ -863,114 +609,52 @@
     }
 
     function startTimer() {
-      stopTimer();
-      state.timer = CONFIG.CODE_DURATION_SECONDS;
-      updateTimerUI();
+      stopTimer(); state.timer = CONFIG.CODE_DURATION_SECONDS; updateTimerUI();
       state.timerInterval = setInterval(() => {
         state.timer -= 1;
-        if (state.timer <= 0) {
-          state.timer = 0;
-          updateTimerUI();
-          stopTimer();
-          showToast('Kode kadaluarsa, silakan minta code baru');
-          return;
-        }
+        if (state.timer <= 0) { state.timer = 0; updateTimerUI(); stopTimer(); showToast('Kode kadaluarsa, silakan minta code baru'); return; }
         updateTimerUI();
       }, 1000);
     }
-
-    function stopTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-    }
-
-    function updateTimerUI() {
-      timerInline.textContent = state.timer;
-      const pill = document.getElementById('timerPill');
-      if (pill) pill.textContent = `${state.timer} detik`;
-    }
-
-    function showError(msg) {
-      errorText.textContent = msg;
-      errorMsg.classList.remove('hidden');
-      glassPanel.classList.remove('shake');
-      void glassPanel.offsetWidth;
-      glassPanel.classList.add('shake');
-    }
-
-    function showToast(msg) {
-      toastText.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
-    }
+    function stopTimer() { if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; } }
+    function updateTimerUI() { timerInline.textContent = state.timer; const pill = document.getElementById('timerPill'); if (pill) pill.textContent = `${state.timer} detik`; }
+    function showError(msg) { errorText.textContent = msg; errorMsg.classList.remove('hidden'); glassPanel.classList.remove('shake'); void glassPanel.offsetWidth; glassPanel.classList.add('shake'); }
+    function showToast(msg) { toastText.textContent = msg; toast.classList.remove('hidden'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400); }
 
     function launchConfetti() {
       const colors = ['#E11D48', '#FF1E38', '#FFFFFF', '#FDA4AF', '#FB7185'];
       for (let i = 0; i < 42; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.backgroundColor = colors[i % colors.length];
+        const piece = document.createElement('div'); piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`; piece.style.backgroundColor = colors[i % colors.length];
         piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
         piece.style.animationDelay = `${Math.random() * 0.35}s`;
-        piece.style.border = piece.style.backgroundColor === '#FFFFFF' ? '1px solid #fecdd3' : 'none';
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 2500);
+        document.body.appendChild(piece); setTimeout(() => piece.remove(), 2500);
       }
     }
 
     function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      showToast('Tersalin!');
-      btnCopyLabel.textContent = 'TERSALIN!';
-      setTimeout(() => { btnCopyLabel.textContent = 'SALIN CODE'; }, 1800);
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+      showToast('Tersalin!'); btnCopyLabel.textContent = 'TERSALIN!'; setTimeout(() => { btnCopyLabel.textContent = 'SALIN CODE'; }, 1800);
     }
 
-    waInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/\D/g, '');
-      errorMsg.classList.add('hidden');
-    });
+    waInput.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); errorMsg.classList.add('hidden'); });
 
     btnRequestCode.addEventListener('click', async () => {
       const num = waInput.value.trim();
-      if (!num || !num.startsWith('62') || num.length < 9) {
-        showError('Nomor harus mulai 62');
-        return;
-      }
-
-      errorMsg.classList.add('hidden');
-      btnRequestCode.disabled = true;
-      btnReqIcon.classList.add('hidden');
-      btnReqLoader.classList.remove('hidden');
-      btnReqText.textContent = 'MEMPROSES...';
-      heroImg.classList.add('hero-excited');
-      chibiHugging.classList.add('chibi-happy');
-
+      if (!num || !num.startsWith('62') || num.length < 9) { showError('Nomor harus mulai 62'); return; }
+      errorMsg.classList.add('hidden'); btnRequestCode.disabled = true; btnReqIcon.classList.add('hidden');
+      btnReqLoader.classList.remove('hidden'); btnReqText.textContent = 'MEMPROSES...';
+      heroImg.classList.add('hero-excited'); chibiHugging.classList.add('chibi-happy');
       state.phone = num;
-
       try {
         const realCode = await requestPairingFromServer(num);
-        state.pairingCode = realCode;
-        goToPage(2);
+        state.pairingCode = realCode; goToPage(2);
       } catch (err) {
         showError(err.message || 'Gagal menghubungi server API');
       } finally {
-        btnRequestCode.disabled = false;
-        btnReqIcon.classList.remove('hidden');
-        btnReqLoader.classList.add('hidden');
-        btnReqText.textContent = 'MINTA PAIRING CODE';
-        heroImg.classList.remove('hero-excited');
-        chibiHugging.classList.remove('chibi-happy');
+        btnRequestCode.disabled = false; btnReqIcon.classList.remove('hidden'); btnReqLoader.classList.add('hidden');
+        btnReqText.textContent = 'MINTA PAIRING CODE'; heroImg.classList.remove('hero-excited'); chibiHugging.classList.remove('chibi-happy');
       }
     });
 
@@ -981,64 +665,33 @@
       showToast('Meminta kode baru...');
       try {
         const realCode = await requestPairingFromServer(state.phone);
-        state.pairingCode = realCode;
-        pairingCodeText.textContent = realCode;
-        copyCodeBox.classList.remove('pop-in');
-        void copyCodeBox.offsetWidth;
-        copyCodeBox.classList.add('pop-in');
-        startTimer();
-        showToast('Code baru siap!');
-      } catch (err) {
-        showToast(err.message || 'Gagal meminta code baru');
-      }
+        state.pairingCode = realCode; pairingCodeText.textContent = realCode;
+        copyCodeBox.classList.remove('pop-in'); void copyCodeBox.offsetWidth; copyCodeBox.classList.add('pop-in');
+        startTimer(); showToast('Code baru siap!');
+      } catch (err) { showToast(err.message || 'Gagal meminta code baru'); }
     });
 
     btnCheckStatus.addEventListener('click', async () => {
       showToast('Mengecek status koneksi...');
       try {
-        const res = await fetch(`${CONFIG.API_BASE_URL}/api/status?phone=${state.phone}`);
+        const res = await fetch(`/api/status?phone=${state.phone}`);
         const data = await res.json();
-        if (data.connected) {
-          goToPage(3);
-        } else {
-          showToast('Belum terhubung, pastikan kode sudah dimasukkan di WA');
-        }
-      } catch (e) {
-        showToast('Gagal mengecek status, coba lagi');
-      }
+        if (data.connected) goToPage(3);
+        else showToast('Belum terhubung, pastikan kode sudah dimasukkan di WA');
+      } catch (e) { showToast('Gagal cek status'); }
     });
 
     btnOpenMenu.addEventListener('click', () => menuModal.classList.remove('hidden'));
     btnCloseModal.addEventListener('click', () => menuModal.classList.add('hidden'));
     btnModalOk.addEventListener('click', () => menuModal.classList.add('hidden'));
-    btnRestart.addEventListener('click', () => {
-      waInput.value = '';
-      errorMsg.classList.add('hidden');
-      goToPage(1);
-    });
+    btnRestart.addEventListener('click', () => { waInput.value = ''; errorMsg.classList.add('hidden'); goToPage(1); });
 
     function applyParallax(nx, ny) {
-      const cx = Math.max(-1, Math.min(1, nx));
-      const cy = Math.max(-1, Math.min(1, ny));
+      const cx = Math.max(-1, Math.min(1, nx)); const cy = Math.max(-1, Math.min(1, ny));
       heroParallax.style.transform = `translate3d(${cx * 6}px, ${cy * 5}px, 0) rotate(${cx * 1.4}deg)`;
     }
-
-    window.addEventListener('mousemove', (e) => {
-      applyParallax((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
-    });
-
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches.length > 0) {
-        const t = e.touches[0];
-        applyParallax((t.clientX / window.innerWidth) * 2 - 1, (t.clientY / window.innerHeight) * 2 - 1);
-      }
-    }, { passive: true });
-
-    window.addEventListener('deviceorientation', (e) => {
-      if (e.gamma !== null && e.beta !== null) {
-        applyParallax(e.gamma / 30, (e.beta - 45) / 30);
-      }
-    });
+    window.addEventListener('mousemove', (e) => applyParallax((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1));
+    window.addEventListener('touchmove', (e) => { if (e.touches?.[0]) applyParallax((e.touches[0].clientX / window.innerWidth) * 2 - 1, (e.touches[0].clientY / window.innerHeight) * 2 - 1); }, { passive: true });
 
     renderHeroCopy(1);
   </script>
