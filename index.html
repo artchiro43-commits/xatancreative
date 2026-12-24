@@ -3,214 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>JADIBOTDAN — WhatsApp Bot</title>
+<title>JADIBOTDAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{
-    background:linear-gradient(160deg,#ffffff 0%,#fff2f2 55%,#ffe4e6 100%);
-    min-height:100vh;overflow-x:hidden;color:#111827;
-    display:flex;justify-content:center;
-  }
-  .wrap{
-    width:100%;max-width:430px;min-height:100vh;
-    padding:18px 18px 24px;position:relative;overflow:hidden;
-    display:flex;flex-direction:column;
-  }
-
-  /* Header */
-  .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:10}
-  .logo{font-size:28px;font-weight:900;font-style:italic;letter-spacing:-.5px;line-height:1}
-  .logo span{color:#e11d48}
-  .logo small{display:block;font-size:8.5px;font-style:normal;letter-spacing:2.5px;color:#6b7280;margin-top:4px}
-  .badge{
-    background:#ffffffeb;padding:7px 12px;border-radius:14px;
-    border:1px solid #ffe4e6;box-shadow:0 6px 18px rgba(225,29,72,.10);
-    font-size:11.5px;font-weight:800;text-align:right;line-height:1.25;color:#111827
-  }
-  .badge small{display:block;font-size:8.5px;font-weight:600;color:#6b7280}
-
-  /* Hero */
-  .hero-area{position:relative;margin-top:14px;min-height:205px;z-index:2}
-  .hero{
-    width:68%;max-width:290px;position:absolute;right:-22px;top:-14px;z-index:1;
-    pointer-events:none;user-select:none;
-    animation:float 3.2s ease-in-out infinite;
-    filter:drop-shadow(0 14px 22px rgba(225,29,72,.22));
-    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
-    mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
-  }
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-
-  h1{
-    font-size:44px;line-height:.92;font-style:italic;font-weight:900;
-    padding-top:16px;position:relative;z-index:3;letter-spacing:-1px
-  }
-  h1 span{color:#e11d48;display:block;font-size:46px}
-  .sub{margin:12px 0 14px;font-size:13px;line-height:1.35;color:#374151;position:relative;z-index:3;max-width:56%}
-  .sub b{color:#e11d48}
-  .fitur{display:flex;gap:14px;position:relative;z-index:3}
-  .fitur div{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:#374151;gap:4px}
-  .fitur i{
-    font-style:normal;width:30px;height:30px;border-radius:50%;
-    background:#fff1f2;border:1px solid #fecdd3;color:#e11d48;
-    display:flex;align-items:center;justify-content:center;font-size:14px;
-    box-shadow:0 4px 10px rgba(225,29,72,.12)
-  }
-
-  /* Glass Card */
-  .panel{
-    margin-top:26px;background:rgba(255,255,255,.88);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border:2px solid #ffffff;border-radius:26px;padding:18px 18px 16px;
-    position:relative;z-index:5;
-    box-shadow:0 20px 44px -10px rgba(225,29,72,.20),0 4px 14px rgba(0,0,0,.04)
-  }
-
-  /* Chibi Positions (di luar area input!) */
-  .chibi-atas{
-    width:155px;position:absolute;left:16px;top:-94px;z-index:6;
-    pointer-events:none;user-select:none;
-    animation:wobble 3s ease-in-out infinite;
-    filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))
-  }
-  @keyframes wobble{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
-
-  .chibi-kiri{
-    width:78px;position:absolute;left:-32px;top:52px;z-index:6;
-    pointer-events:none;user-select:none;
-    transform:rotate(-8deg);
-    animation:sway 2.6s ease-in-out infinite;
-    filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))
-  }
-  @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-2deg)}}
-
-  .label{
-    display:flex;justify-content:space-between;align-items:center;
-    font-weight:800;font-size:13px;padding-bottom:10px;margin-bottom:12px;
-    border-bottom:1px solid #ffe4e6
-  }
-  .label i{
-    color:#15803d;font-style:normal;font-size:10.5px;font-weight:700;
-    background:#f0fdf4;border:1px solid #bbf7d0;padding:3px 8px;border-radius:999px
-  }
-
-  .input-box{
-    display:flex;align-items:center;gap:10px;
-    background:#fff;border:2px solid #fecdd3;border-radius:16px;
-    padding:12px 14px;transition:.2s
-  }
-  .input-box:focus-within{border-color:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.10)}
-  .wa-dot{
-    width:30px;height:30px;border-radius:50%;background:#dcfce7;color:#16a34a;
-    display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0
-  }
-  input{
-    width:100%;border:0;outline:0;font-size:17px;font-weight:800;
-    color:#111827;background:transparent;letter-spacing:.5px
-  }
-  input::placeholder{color:#cbd5e1;font-weight:700}
-
-  .err{display:none;color:#e11d48;font-size:11.5px;font-weight:700;margin-top:8px;padding-left:6px}
-
-  button.btn-main{
-    width:100%;margin-top:14px;padding:15px 18px;border:1.5px solid #ff6b81;
-    border-radius:999px;
-    background:linear-gradient(180deg,#ff3b53 0%,#e11d48 55%,#be123c 100%);
-    color:#fff;font-size:16.5px;font-weight:900;font-style:italic;letter-spacing:.6px;
-    box-shadow:0 10px 22px -4px rgba(225,29,72,.50),inset 0 2px 1px rgba(255,255,255,.35);
-    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
-    transition:transform .15s
-  }
-  button.btn-main:active{transform:scale(.97)}
-  button.btn-main:disabled{opacity:.75;cursor:not-allowed}
-
-  button.btn-sec{
-    width:100%;margin-top:8px;padding:11px;border:2px solid #fecdd3;
-    border-radius:999px;background:#fff;color:#e11d48;
-    font-size:14px;font-weight:900;font-style:italic;cursor:pointer
-  }
-
-  .bawah{
-    display:flex;justify-content:space-between;margin-top:14px;padding-top:10px;
-    border-top:1px solid #ffe4e6;font-size:10.5px;font-weight:700;color:#6b7280
-  }
-  .bawah span b{color:#e11d48}
-
-  /* Result Code Box */
-  .code{display:none;text-align:center;margin-top:6px}
-  .code-box{
-    background:linear-gradient(180deg,#fff,#fff1f2);
-    border:2px solid #fecdd3;border-radius:18px;padding:16px 10px;margin:10px 0;
-    cursor:pointer
-  }
-  .code-box b{font-size:36px;letter-spacing:3px;color:#e11d48;font-weight:900;display:block}
-  .code small{font-size:11px;font-weight:700;color:#4b5563}
-  .status-link{
-    display:inline-block;margin-top:10px;font-size:11.5px;font-weight:800;
-    color:#16a34a;text-decoration:underline;cursor:pointer;background:0;border:0
-  }
-
-  .footer{margin-top:auto;padding-top:20px;text-align:center;font-weight:900;font-size:14px;color:#111827}
-  .footer span{color:#e11d48}
-  .footer small{display:block;font-size:9.5px;font-weight:600;color:#9ca3af;margin-top:4px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 85% 15%,#ffd7d7,transparent 35%),linear-gradient(160deg,#fff,#fff1f1);min-height:100vh;color:#111;overflow-x:hidden}
+.wrap{max-width:430px;margin:auto;padding:20px 18px 26px;position:relative;min-height:100vh;display:flex;flex-direction:column}
+.logo{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-1px}
+.logo span{color:#e50914}
+.badge{position:absolute;right:16px;top:16px;background:#fff;border-radius:16px;padding:9px 13px;box-shadow:0 8px 24px #0002;font-size:13px;font-weight:800;line-height:1.1;z-index:5}
+.badge small{font-size:10px;color:#555;font-weight:600}
+.hero{width:56%;position:absolute;right:-14px;top:76px;z-index:1;pointer-events:none;user-select:none;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 16px 22px #e5091440)}
+@keyframes float{50%{transform:translateY(-11px)}}
+h1{font-size:50px;line-height:.96;font-weight:900;font-style:italic;letter-spacing:-2px;margin-top:48px;position:relative;z-index:2}
+h1 span{display:block;color:#e50914}
+.sub{margin:15px 0;font-size:15.5px;line-height:1.35;position:relative;z-index:2;max-width:58%}
+.sub b{color:#e50914}
+.fitur{display:flex;gap:24px;position:relative;z-index:2;font-size:12px;font-weight:700;text-align:center}
+.fitur div{font-size:20px}
+.fitur small{display:block;font-size:11.5px;margin-top:2px}
+.panel{margin-top:116px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:2px solid #fff;border-radius:30px;padding:22px 20px;position:relative;z-index:3;box-shadow:0 22px 45px #e5091422}
+.chibi-atas{width:145px;position:absolute;left:16px;top:-72px;z-index:4;pointer-events:none;user-select:none;animation:float 3s .5s ease-in-out infinite;filter:drop-shadow(0 6px 10px #0002)}
+.chibi-kiri{width:72px;position:absolute;left:-26px;top:68px;z-index:4;pointer-events:none;user-select:none;transform:rotate(-6deg);filter:drop-shadow(0 6px 10px #0002)}
+.label{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px;margin-bottom:12px}
+.label i{font-style:normal;color:#16a34a;font-size:11px;background:#f0fdf4;border:1px solid #bbf7d0;padding:2px 8px;border-radius:999px}
+input{width:100%;padding:15px 16px;border:2px solid #ffd2d2;border-radius:18px;font-size:17px;font-weight:700;font-family:'Poppins',sans-serif;outline:none;background:#fff}
+input:focus{border-color:#e50914}
+.err{display:none;color:#e50914;font-size:11.5px;font-weight:700;margin-top:8px;padding-left:4px}
+button.btn-main{width:100%;margin-top:15px;padding:16px;border:0;border-radius:20px;background:linear-gradient(90deg,#ff3131,#c40000);color:#fff;font-family:'Poppins',sans-serif;font-size:17px;font-weight:900;font-style:italic;box-shadow:0 14px 28px #e5091455;cursor:pointer;transition:.15s}
+button.btn-main:active{transform:scale(.98)}
+button.btn-main:disabled{opacity:.75;cursor:not-allowed}
+button.btn-sec{width:100%;margin-top:10px;padding:11px;border:2px solid #ffd2d2;border-radius:16px;background:#fff;color:#e50914;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:800;font-style:italic;cursor:pointer}
+.code{display:none;text-align:center;margin-top:4px}
+.code-box{background:#fff5f5;border:2px solid #ffd2d2;border-radius:18px;padding:14px 10px;margin:10px 0;cursor:pointer}
+.code-box b{font-size:34px;letter-spacing:4px;color:#e50914;display:block;font-weight:900}
+.status-btn{display:inline-block;margin-top:10px;background:0;border:0;color:#16a34a;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
+.bawah{display:flex;justify-content:space-between;margin-top:17px;font-size:11px;font-weight:700;color:#333}
+.footer{text-align:center;margin-top:auto;padding-top:26px;font-weight:800;font-style:italic;font-size:14px}
+.footer span{color:#e50914}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div class="logo">JADI<span>BOTDAN</span><small>— WHATSAPP BOT —</small></div>
-    <div class="badge">🟢 WhatsApp<small>Fast • Aman • Online</small></div>
-  </div>
-
-  <div class="hero-area">
-    <img class="hero" src="hero-dan.png" alt="Hero Dan">
-    <h1>JADI BOT <span>SEKARANG</span></h1>
-    <p class="sub">Hubungkan WhatsApp kamu <b>jadi bot</b> dalam hitungan detik.</p>
-    <div class="fitur">
-      <div><i>⚡</i>Instan</div>
-      <div><i>🛡️</i>Aman</div>
-      <div><i>🎧</i>24/7 Online</div>
-    </div>
+  <div class="logo">JADI<span>BOTDAN</span></div>
+  <div class="badge">WhatsApp<br><small>Fast • Aman • Online</small></div>
+  <img class="hero" src="hero-dan.png" alt="Hero Dan">
+  <h1>JADI BOT<span>SEKARANG</span></h1>
+  <p class="sub">Hubungkan WhatsApp kamu<br><b>jadi bot</b> dalam hitungan detik.</p>
+  <div class="fitur">
+    <div>⚡<small>Instan</small></div>
+    <div>🛡️<small>Aman</small></div>
+    <div>🎧<small>24/7 Online</small></div>
   </div>
 
   <div class="panel">
     <img class="chibi-atas" src="chibi-tengkurep.png" alt="Chibi Atas">
     <img class="chibi-kiri" src="chibi-jinjing.png" alt="Chibi Kiri">
 
-    <!-- FORM INPUT -->
     <div id="formArea">
       <div class="label"><span>Nomor WhatsApp</span><i>● Aktif &amp; terhubung</i></div>
-      <div class="input-box">
-        <span class="wa-dot">💬</span>
-        <input id="nomor" type="tel" placeholder="628xxxxxxxxxx" inputmode="numeric" maxlength="16">
-      </div>
+      <input id="nomor" type="tel" placeholder="628xxxxxxxxxx" inputmode="numeric" maxlength="16">
       <div class="err" id="errMsg"></div>
       <button class="btn-main" id="btnPair" onclick="pairing()">🔗 MINTA PAIRING CODE →</button>
     </div>
 
-    <!-- HASIL KODE -->
     <div class="code" id="hasil">
       <div class="label"><span id="labelNo">628xxx</span><i>● Siap ditautkan</i></div>
       <div class="code-box" onclick="salinKode()" title="Klik untuk salin">
         <b id="kode">---- ----</b>
       </div>
       <small id="timer">Berlaku 60 detik</small>
-      <button class="btn-main" onclick="salinKode()" id="btnSalin">SALIN CODE</button>
+      <button class="btn-main" id="btnSalin" onclick="salinKode()">SALIN CODE</button>
       <button class="btn-sec" onclick="resetForm()">↻ MINTA CODE BARU</button>
-      <button class="status-link" onclick="cekStatus()">Sudah ditautkan? Cek Status →</button>
+      <button class="status-btn" onclick="cekStatus()">Sudah ditautkan? Cek Status →</button>
     </div>
 
-    <div class="bawah">
-      <span><b>&lt;/&gt;</b> Pairing Cepat</span>
-      <span><b>◷</b> Tanpa Ribet</span>
-      <span><b>♥</b> Gratis Digunakan</span>
-    </div>
+    <div class="bawah"><span>&lt;/&gt; Pairing Cepat</span><span>◷ Tanpa Ribet</span><span>♥ Gratis Digunakan</span></div>
   </div>
 
-  <div class="footer">
-    jadibotdan<span>.vercel.app</span>
-    <small>• &copy; 2026 JADIBOTDAN — Bot WhatsApp Serba Bisa •</small>
-  </div>
+  <div class="footer">jadibotdan<span>.vercel.app</span></div>
 </div>
 
 <script>
@@ -242,11 +113,10 @@ function salinKode(){
 async function pairing(){
   const raw = document.getElementById('nomor').value.replace(/\D/g,'');
   const n = raw.startsWith('08') ? '62' + raw.slice(1) : raw;
-  const errEl = document.getElementById('errMsg');
-  errEl.style.display = 'none';
+  document.getElementById('errMsg').style.display = 'none';
 
   if(!n.startsWith('62') || n.length < 9){
-    return showErr('Nomornya salah, pake format 628xxx');
+    return showErr('Nomornya salah min, pake 628xxx');
   }
 
   const btn = document.getElementById('btnPair');
