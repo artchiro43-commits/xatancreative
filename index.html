@@ -1,720 +1,310 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JADIBOTDAN — WhatsApp Bot Pairing Code</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Barlow Condensed"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              red: '#E11D48',
-              bright: '#FF1E38',
-              soft: '#FFF5F5',
-              dark: '#1A1A2E',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>JADIBOTDAN — WhatsApp Bot</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{
+    background:linear-gradient(160deg,#ffffff 0%,#fff2f2 55%,#ffe4e6 100%);
+    min-height:100vh;overflow-x:hidden;color:#111827;
+    display:flex;justify-content:center;
+  }
+  .wrap{
+    width:100%;max-width:430px;min-height:100vh;
+    padding:18px 18px 24px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
 
-    html, body {
-      margin: 0; padding: 0; min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #ffe4e6 0%, #fff5f5 50%, #fce7f3 100%);
-      display: flex; justify-content: center; align-items: flex-start;
-      color: #1f2937; overflow-x: hidden;
-    }
+  /* Header */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:10}
+  .logo{font-size:28px;font-weight:900;font-style:italic;letter-spacing:-.5px;line-height:1}
+  .logo span{color:#e11d48}
+  .logo small{display:block;font-size:8.5px;font-style:normal;letter-spacing:2.5px;color:#6b7280;margin-top:4px}
+  .badge{
+    background:#ffffffeb;padding:7px 12px;border-radius:14px;
+    border:1px solid #ffe4e6;box-shadow:0 6px 18px rgba(225,29,72,.10);
+    font-size:11.5px;font-weight:800;text-align:right;line-height:1.25;color:#111827
+  }
+  .badge small{display:block;font-size:8.5px;font-weight:600;color:#6b7280}
 
-    .app-shell {
-      position: relative; width: 100%; max-width: 430px; min-height: 100vh;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(255, 30, 56, 0.10) 0%, transparent 40%),
-        radial-gradient(circle at 10% 75%, rgba(225, 29, 72, 0.08) 0%, transparent 45%),
-        linear-gradient(180deg, #FFFFFF 0%, #FFF7F7 55%, #FFFFFF 100%);
-      box-shadow: 0 25px 60px -15px rgba(225, 29, 72, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.8);
-      overflow: hidden; display: flex; flex-direction: column;
-    }
+  /* Hero */
+  .hero-area{position:relative;margin-top:14px;min-height:205px;z-index:2}
+  .hero{
+    width:68%;max-width:290px;position:absolute;right:-22px;top:-14px;z-index:1;
+    pointer-events:none;user-select:none;
+    animation:float 3.2s ease-in-out infinite;
+    filter:drop-shadow(0 14px 22px rgba(225,29,72,.22));
+    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
-    .halftone {
-      position: absolute; width: 110px; height: 70px;
-      background-image: radial-gradient(#f43f5e 1.6px, transparent 1.6px);
-      background-size: 11px 11px; opacity: 0.22; pointer-events: none; z-index: 0;
-    }
+  h1{
+    font-size:44px;line-height:.92;font-style:italic;font-weight:900;
+    padding-top:16px;position:relative;z-index:3;letter-spacing:-1px
+  }
+  h1 span{color:#e11d48;display:block;font-size:46px}
+  .sub{margin:12px 0 14px;font-size:13px;line-height:1.35;color:#374151;position:relative;z-index:3;max-width:56%}
+  .sub b{color:#e11d48}
+  .fitur{display:flex;gap:14px;position:relative;z-index:3}
+  .fitur div{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:#374151;gap:4px}
+  .fitur i{
+    font-style:normal;width:30px;height:30px;border-radius:50%;
+    background:#fff1f2;border:1px solid #fecdd3;color:#e11d48;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+    box-shadow:0 4px 10px rgba(225,29,72,.12)
+  }
 
-    .sparkle { position: absolute; pointer-events: none; z-index: 2; animation: twinkle 2.8s ease-in-out infinite; }
-    @keyframes twinkle { 0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.5; } 50% { transform: scale(1.15) rotate(12deg); opacity: 1; } }
+  /* Glass Card */
+  .panel{
+    margin-top:26px;background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:2px solid #ffffff;border-radius:26px;padding:18px 18px 16px;
+    position:relative;z-index:5;
+    box-shadow:0 20px 44px -10px rgba(225,29,72,.20),0 4px 14px rgba(0,0,0,.04)
+  }
 
-    .glass-panel {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 2px solid rgba(255, 255, 255, 0.95); border-radius: 26px;
-      box-shadow: 0 20px 45px -12px rgba(225, 29, 72, 0.18), 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1);
-      position: relative; z-index: 10;
-    }
+  /* Chibi Positions (di luar area input!) */
+  .chibi-atas{
+    width:155px;position:absolute;left:16px;top:-94px;z-index:6;
+    pointer-events:none;user-select:none;
+    animation:wobble 3s ease-in-out infinite;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))
+  }
+  @keyframes wobble{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
 
-    .btn-glossy-red {
-      position: relative; overflow: hidden;
-      background: linear-gradient(180deg, #FF3B53 0%, #E11D48 55%, #BE123C 100%);
-      box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.55), inset 0 2px 1px rgba(255, 255, 255, 0.45), inset 0 -3px 2px rgba(136, 19, 55, 0.35);
-      border: 1.5px solid #ff6b81;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-    }
-    .btn-glossy-red::before {
-      content: ''; position: absolute; top: 2px; left: 8%; right: 8%; height: 40%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border-radius: 999px; pointer-events: none;
-    }
-    .btn-glossy-red:active { transform: scale(0.96); box-shadow: 0 4px 12px -2px rgba(225, 29, 72, 0.45); }
+  .chibi-kiri{
+    width:78px;position:absolute;left:-32px;top:52px;z-index:6;
+    pointer-events:none;user-select:none;
+    transform:rotate(-8deg);
+    animation:sway 2.6s ease-in-out infinite;
+    filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))
+  }
+  @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-2deg)}}
 
-    .btn-outline-red {
-      background: rgba(255, 255, 255, 0.92); border: 2px solid #fecdd3; color: #E11D48;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .btn-outline-red:hover { background: #fff1f2; border-color: #fb7185; }
-    .btn-outline-red:active { transform: scale(0.96); }
+  .label{
+    display:flex;justify-content:space-between;align-items:center;
+    font-weight:800;font-size:13px;padding-bottom:10px;margin-bottom:12px;
+    border-bottom:1px solid #ffe4e6
+  }
+  .label i{
+    color:#15803d;font-style:normal;font-size:10.5px;font-weight:700;
+    background:#f0fdf4;border:1px solid #bbf7d0;padding:3px 8px;border-radius:999px
+  }
 
-    /* Hero Dan lebih besar & nempel kanan atas kartu seperti mockup */
-    .hero-img-wrap {
-      position: absolute; right: -18px; top: -16px;
-      width: 68%; max-width: 290px;
-      z-index: 8; pointer-events: none; user-select: none;
-    }
-    .hero-img {
-      width: 100%; height: auto; display: block;
-      filter: drop-shadow(0 12px 24px rgba(225, 29, 72, 0.16));
-      -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
-    }
+  .input-box{
+    display:flex;align-items:center;gap:10px;
+    background:#fff;border:2px solid #fecdd3;border-radius:16px;
+    padding:12px 14px;transition:.2s
+  }
+  .input-box:focus-within{border-color:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.10)}
+  .wa-dot{
+    width:30px;height:30px;border-radius:50%;background:#dcfce7;color:#16a34a;
+    display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0
+  }
+  input{
+    width:100%;border:0;outline:0;font-size:17px;font-weight:800;
+    color:#111827;background:transparent;letter-spacing:.5px
+  }
+  input::placeholder{color:#cbd5e1;font-weight:700}
 
-    .joycon-aura {
-      position: absolute; width: 120px; height: 120px; right: 14px; bottom: 18px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 30, 56, 0.55) 0%, rgba(255, 30, 56, 0) 70%);
-      z-index: -1; pointer-events: none; animation: joyconPulse 1.5s ease-in-out infinite;
-    }
-    @keyframes joyconPulse { 0%, 100% { transform: scale(0.9); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 0.85; } }
-    .state-code .joycon-aura { animation: joyconPulse 0.85s ease-in-out infinite; background: radial-gradient(circle, rgba(255, 30, 56, 0.85) 0%, rgba(255, 30, 56, 0) 72%); }
+  .err{display:none;color:#e11d48;font-size:11.5px;font-weight:700;margin-top:8px;padding-left:6px}
 
-    @keyframes heroFloat { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -10px, 0); } }
-    .hero-float { animation: heroFloat 3s ease-in-out infinite; }
-    .hero-parallax { transition: transform 0.18s ease-out; }
-    .hero-excited { transform: translate3d(0, -12px, 0) rotate(-3deg) scale(1.04); filter: drop-shadow(0 16px 28px rgba(255, 30, 56, 0.35)); }
+  button.btn-main{
+    width:100%;margin-top:14px;padding:15px 18px;border:1.5px solid #ff6b81;
+    border-radius:999px;
+    background:linear-gradient(180deg,#ff3b53 0%,#e11d48 55%,#be123c 100%);
+    color:#fff;font-size:16.5px;font-weight:900;font-style:italic;letter-spacing:.6px;
+    box-shadow:0 10px 22px -4px rgba(225,29,72,.50),inset 0 2px 1px rgba(255,255,255,.35);
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .15s
+  }
+  button.btn-main:active{transform:scale(.97)}
+  button.btn-main:disabled{opacity:.75;cursor:not-allowed}
 
-    /* Chibi Tengkurep lebih gede & pas di kiri atas kartu */
-    .chibi-tengkurep-wrap {
-      position: absolute; top: -98px; left: 18px; width: 158px;
-      z-index: 30; pointer-events: none; user-select: none;
-    }
-    .chibi-tengkurep-img {
-      width: 100%; height: auto; display: block;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
-    }
-    @keyframes chibiWobble { 0%, 100% { transform: rotate(-1.5deg) translate3d(0, 0px, 0); } 50% { transform: rotate(2.5deg) translate3d(0, -3px, 0); } }
-    .chibi-top-anim { animation: chibiWobble 2.8s ease-in-out 0.5s infinite; transform-origin: center bottom; }
+  button.btn-sec{
+    width:100%;margin-top:8px;padding:11px;border:2px solid #fecdd3;
+    border-radius:999px;background:#fff;color:#e11d48;
+    font-size:14px;font-weight:900;font-style:italic;cursor:pointer
+  }
 
-    /* Chibi Jinjing ngintip di sisi luar kiri kartu, TIDAK nutupin ikon WA */
-    .chibi-jinjing-wrap {
-      position: absolute; left: -34px; top: 52px; width: 82px;
-      z-index: 30; pointer-events: none; user-select: none;
-      transform: rotate(-8deg);
-    }
-    .chibi-jinjing-img {
-      width: 100%; height: auto; display: block;
-      clip-path: none;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
-    }
-    @keyframes chibiSway { 0%, 100% { transform: rotate(-8deg) translate3d(0, 0px, 0); } 50% { transform: rotate(-3deg) translate3d(2px, 0px, 0); } }
-    .chibi-side-anim { animation: chibiSway 2.4s ease-in-out infinite; transform-origin: right center; }
+  .bawah{
+    display:flex;justify-content:space-between;margin-top:14px;padding-top:10px;
+    border-top:1px solid #ffe4e6;font-size:10.5px;font-weight:700;color:#6b7280
+  }
+  .bawah span b{color:#e11d48}
 
-    @keyframes chibiHappy { 0%, 100% { transform: rotate(-10deg) translate3d(0, 0px, 0) scale(1.05); } 50% { transform: rotate(2deg) translate3d(0, -6px, 0) scale(1.08); } }
-    .chibi-happy { animation: chibiHappy 0.45s ease-in-out infinite !important; }
+  /* Result Code Box */
+  .code{display:none;text-align:center;margin-top:6px}
+  .code-box{
+    background:linear-gradient(180deg,#fff,#fff1f2);
+    border:2px solid #fecdd3;border-radius:18px;padding:16px 10px;margin:10px 0;
+    cursor:pointer
+  }
+  .code-box b{font-size:36px;letter-spacing:3px;color:#e11d48;font-weight:900;display:block}
+  .code small{font-size:11px;font-weight:700;color:#4b5563}
+  .status-link{
+    display:inline-block;margin-top:10px;font-size:11.5px;font-weight:800;
+    color:#16a34a;text-decoration:underline;cursor:pointer;background:0;border:0
+  }
 
-    @keyframes panelShake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-8px); } 30% { transform: translateX(8px); } 45% { transform: translateX(-6px); } 60% { transform: translateX(6px); } 75% { transform: translateX(-3px); } 90% { transform: translateX(3px); } }
-    .shake { animation: panelShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
-
-    @keyframes popIn { 0% { transform: scale(0.65); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-    .pop-in { animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-    @keyframes pageFadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    .page-enter { animation: pageFadeUp 0.35s ease-out forwards; }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loader-spin { animation: spin 0.75s linear infinite; }
-
-    .confetti-piece { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 3px; z-index: 9999; pointer-events: none; animation: confettiFall 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
-    @keyframes confettiFall { 0% { transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotateZ(540deg) rotateX(360deg); opacity: 0; } }
-
-    @keyframes checkPop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.16); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-    .check-pop { animation: checkPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-  </style>
+  .footer{margin-top:auto;padding-top:20px;text-align:center;font-weight:900;font-size:14px;color:#111827}
+  .footer span{color:#e11d48}
+  .footer small{display:block;font-size:9.5px;font-weight:600;color:#9ca3af;margin-top:4px}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">JADI<span>BOTDAN</span><small>— WHATSAPP BOT —</small></div>
+    <div class="badge">🟢 WhatsApp<small>Fast • Aman • Online</small></div>
+  </div>
 
-  <main id="app" class="app-shell px-4 pt-3.5 pb-3">
-    <div class="halftone" style="top: 86px; left: -12px;"></div>
-    <div class="halftone" style="bottom: 110px; right: -10px;"></div>
-    <div class="halftone" style="top: 320px; right: -22px; transform: rotate(90deg);"></div>
-
-    <svg class="sparkle" style="top: 66px; left: 48%; width: 14px;" viewBox="0 0 24 24" fill="#fb7185">
-      <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
-    </svg>
-    <svg class="sparkle" style="top: 195px; left: 26%; width: 10px; animation-delay: 1s;" viewBox="0 0 24 24" fill="#e11d48">
-      <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
-    </svg>
-    <svg class="sparkle" style="top: 410px; left: 10px; width: 12px; animation-delay: 1.6s;" viewBox="0 0 24 24" fill="#fda4af">
-      <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
-    </svg>
-
-    <div class="pointer-events-none absolute -top-6 right-16 w-28 h-2 bg-gradient-to-r from-transparent via-rose-500/40 to-transparent -rotate-45 rounded-full"></div>
-
-    <!-- HEADER -->
-    <header class="relative z-20 flex items-center justify-between gap-2">
-      <div class="flex flex-col leading-none">
-        <div class="flex items-center gap-1.5">
-          <div class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center shadow-md shadow-rose-500/30 border border-rose-300">
-            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
-            </svg>
-            <svg class="w-4 h-4 text-rose-500 absolute -top-2.5 -right-1 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M2 18L5 8l5 5 2-6 2 6 5-5 3 10H2z"/>
-            </svg>
-          </div>
-          <span class="font-display font-black italic text-[26px] tracking-tight text-slate-900">
-            JADIBOT<span class="text-brand-red">DAN</span>
-          </span>
-        </div>
-        <span class="text-[8.5px] font-bold tracking-[0.22em] text-slate-500 mt-0.5 pl-9">
-          — WHATSAPP BOT —
-        </span>
-      </div>
-
-      <div class="flex flex-col items-end bg-white/90 backdrop-blur-md border border-rose-100 rounded-2xl px-2.5 py-1.5 shadow-sm shadow-rose-200/40">
-        <div class="flex items-center gap-1">
-          <span class="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center text-white">
-            <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4zM12 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.6 15.7 2.1 13.9 2.1 12 2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.4 2.9 7 0 5.5-4.4 9.8-9.9 9.8z"/>
-            </svg>
-          </span>
-          <span class="text-[11px] font-extrabold text-slate-800 leading-none">WhatsApp</span>
-        </div>
-        <span class="text-[8px] font-semibold text-slate-500 mt-0.5 tracking-tight">Fast • Aman • Online</span>
-      </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="relative z-10 mt-2 min-h-[195px] flex items-start justify-between">
-      <div id="heroCopyContainer" class="relative z-20 w-[56%] pt-1.5"></div>
-
-      <div class="hero-img-wrap">
-        <div class="hero-float">
-          <div id="heroParallax" class="hero-parallax relative">
-            <div class="joycon-aura"></div>
-            <img id="heroImg" src="hero-dan.png" alt="Hero Dan" class="hero-img" draggable="false" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GLASS PANEL + CHIBIS -->
-    <div class="relative z-20 mt-4 mb-2">
-      <div class="chibi-tengkurep-wrap chibi-top-anim">
-        <img src="chibi-tengkurep.png" alt="Chibi Tengkurep" class="chibi-tengkurep-img" draggable="false" />
-      </div>
-
-      <div id="chibiHugging" class="chibi-jinjing-wrap chibi-side-anim">
-        <img src="chibi-jinjing.png" alt="Chibi Dijinjing" class="chibi-jinjing-img" draggable="false" />
-      </div>
-
-      <div id="glassPanel" class="glass-panel p-4 pt-3.5">
-
-        <!-- PAGE 1: HOME -->
-        <div id="page1" class="page-enter">
-          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5 mb-3.5">
-            <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
-                <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/>
-                </svg>
-              </span>
-              <span class="text-xs font-extrabold text-slate-800">Nomor WhatsApp</span>
-            </div>
-            <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-[10px] font-bold text-emerald-700">Aktif &amp; terhubung</span>
-            </div>
-          </div>
-
-          <div class="relative flex items-center bg-white rounded-2xl border-2 border-rose-100 focus-within:border-rose-400 focus-within:ring-4 focus-within:ring-rose-100 transition-all shadow-inner px-3 py-2.5">
-            <span class="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center shrink-0 mr-2.5">
-              <svg class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/>
-              </svg>
-            </span>
-            <input
-              id="waInput"
-              type="tel"
-              inputmode="numeric"
-              placeholder="628xxxxxxxxxx"
-              maxlength="16"
-              class="w-full bg-transparent text-[16px] font-bold text-slate-800 placeholder:text-slate-300 outline-none tracking-wide"
-            />
-            <span class="w-7 h-7 rounded-full flex items-center justify-center text-rose-400 shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-              </svg>
-            </span>
-          </div>
-
-          <p id="errorMsg" class="hidden text-[11px] font-bold text-rose-600 mt-1.5 pl-2 flex items-center gap-1">
-            <span>⚠️</span> <span id="errorText">Nomor harus mulai 62</span>
-          </p>
-
-          <button
-            id="btnRequestCode"
-            type="button"
-            class="btn-glossy-red w-full mt-4 py-3.5 px-4 rounded-full text-white flex items-center justify-between cursor-pointer"
-          >
-            <span class="w-7 h-7 flex items-center justify-center">
-              <svg id="btnReqIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-              </svg>
-              <svg id="btnReqLoader" class="hidden loader-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
-                <circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                <path class="opacity-100" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
-            </span>
-            <span id="btnReqText" class="font-display font-black italic text-[19px] tracking-wider">
-              MINTA PAIRING CODE
-            </span>
-            <span class="w-7 h-7 rounded-full border-2 border-white/80 flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </span>
-          </button>
-
-          <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 mt-4 pt-2.5 border-t border-rose-100/80 px-1">
-            <span class="flex items-center gap-1"><span class="text-rose-500 font-bold">&lt;/&gt;</span> Pairing Cepat</span>
-            <span class="flex items-center gap-1"><span class="text-rose-500">🕒</span> Tanpa Ribet</span>
-            <span class="flex items-center gap-1"><span class="text-rose-500">❤️</span> Gratis Digunakan</span>
-          </div>
-        </div>
-
-        <!-- PAGE 2: PAIRING CODE -->
-        <div id="page2" class="hidden">
-          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5 mb-3">
-            <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
-                <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/>
-                </svg>
-              </span>
-              <span id="displayNumberP2" class="text-xs font-extrabold text-slate-800">628xxxxxxxxxx</span>
-            </div>
-            <div class="flex items-center gap-1 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-[10px] font-bold text-emerald-700">Aktif &amp; terhubung</span>
-            </div>
-          </div>
-
-          <button
-            id="copyCodeBox"
-            type="button"
-            title="Klik untuk salin kode"
-            class="pop-in w-full relative bg-gradient-to-b from-white to-rose-50/70 border-2 border-rose-200 rounded-2xl py-4 px-3 shadow-inner flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
-          >
-            <span id="pairingCodeText" class="font-display font-black text-[42px] tracking-[0.12em] text-brand-red leading-none select-all">
-              ---- ----
-            </span>
-            <span class="absolute right-3 bottom-2.5 text-rose-300">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-              </svg>
-            </span>
-          </button>
-
-          <p class="text-[10.5px] font-semibold text-slate-600 text-center mt-2.5">
-            🕒 Berlaku selama <span id="timerInline" class="text-brand-red font-extrabold">60</span> detik, jangan bagikan ke siapa pun!
-          </p>
-
-          <div class="grid grid-cols-3 gap-1.5 mt-3.5 mb-3.5 text-center">
-            <div class="flex flex-col items-center">
-              <div class="w-9 h-9 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 text-white flex items-center justify-center shadow-md shadow-rose-300/60">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/>
-                </svg>
-              </div>
-              <span class="text-[9.5px] font-bold text-slate-700 mt-1.5 leading-tight">Buka WA</span>
-            </div>
-            <div class="flex flex-col items-center">
-              <div class="w-9 h-9 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 text-white flex items-center justify-center shadow-md shadow-rose-300/60">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
-                </svg>
-              </div>
-              <span class="text-[9.5px] font-bold text-slate-700 mt-1.5 leading-tight">Perangkat tertaut</span>
-            </div>
-            <div class="flex flex-col items-center">
-              <div class="w-9 h-9 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 text-white flex items-center justify-center shadow-md shadow-rose-300/60">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-                </svg>
-              </div>
-              <span class="text-[9.5px] font-bold text-slate-700 mt-1.5 leading-tight">Tautkan dengan nomor</span>
-            </div>
-          </div>
-
-          <button id="btnCopyCode" type="button" class="btn-glossy-red w-full py-3 px-4 rounded-full text-white flex items-center justify-between cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/>
-            </svg>
-            <span id="btnCopyLabel" class="font-display font-black italic text-[19px] tracking-wider">SALIN CODE</span>
-            <span class="w-6 h-6 rounded-full border-2 border-white/80 flex items-center justify-center">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </span>
-          </button>
-
-          <button id="btnRegenerate" type="button" class="btn-outline-red w-full mt-2.5 py-2.5 rounded-full font-display font-black italic text-[16px] tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-            <span>↻</span> MINTA CODE BARU <span>↻</span>
-          </button>
-
-          <button id="btnCheckStatus" type="button" class="w-full mt-2.5 text-[11px] font-bold text-emerald-600 hover:text-emerald-700 underline underline-offset-2 cursor-pointer">
-            Sudah Tautkan? Cek Status →
-          </button>
-        </div>
-
-        <!-- PAGE 3: SUKSES -->
-        <div id="page3" class="hidden">
-          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5 mb-3">
-            <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
-                <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/>
-                </svg>
-              </span>
-              <span class="text-xs font-extrabold text-slate-800">Nomor WhatsApp</span>
-            </div>
-            <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-[10px] font-bold text-emerald-700">Status Online</span>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-white border-2 border-emerald-100 rounded-2xl px-3.5 py-3 shadow-inner">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center">
-                <svg class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/>
-                </svg>
-              </span>
-              <span id="displayNumberP3" class="text-[16px] font-extrabold text-slate-800 tracking-wide">628xxxxxxxxxx</span>
-            </div>
-            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-              </svg>
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 mt-3 mb-3.5">
-            <div class="flex items-center gap-2 bg-rose-50/50 border border-rose-100 rounded-xl px-2.5 py-2">
-              <span class="text-emerald-500 text-base">🕒</span>
-              <div class="leading-tight">
-                <p class="text-[9.5px] font-bold text-slate-500">Terhubung pada</p>
-                <p class="text-[10.5px] font-extrabold text-slate-800">Sekarang</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 bg-rose-50/50 border border-rose-100 rounded-xl px-2.5 py-2">
-              <span class="text-emerald-500 text-base">🛡️</span>
-              <div class="leading-tight">
-                <p class="text-[9.5px] font-bold text-slate-500">Koneksi Aman</p>
-                <p class="text-[10.5px] font-extrabold text-slate-800">&amp; Stabil</p>
-              </div>
-            </div>
-          </div>
-
-          <button id="btnOpenMenu" type="button" class="btn-glossy-red w-full py-3 px-4 rounded-full text-white flex items-center justify-between cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.5" fill="currentColor"/><circle cx="15" cy="13" r="1.5" fill="currentColor"/><path d="M12 3v4"/>
-            </svg>
-            <span class="font-display font-black italic text-[19px] tracking-wider">BUKA MENU BOT</span>
-            <span class="w-6 h-6 rounded-full border-2 border-white/80 flex items-center justify-center">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </span>
-          </button>
-
-          <button id="btnRestart" type="button" class="btn-outline-red w-full mt-2.5 py-2.5 rounded-full font-display font-black italic text-[17px] tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-            <span>↻</span> JADIBOT LAGI
-          </button>
-
-          <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 mt-3.5 pt-2.5 border-t border-rose-100/80 px-1">
-            <span class="flex items-center gap-1"><span class="text-rose-500 font-bold">&lt;/&gt;</span> Pairing Cepat</span>
-            <span class="flex items-center gap-1"><span class="text-rose-500">🕒</span> Tanpa Ribet</span>
-            <span class="flex items-center gap-1"><span class="text-rose-500">❤️</span> Gratis Digunakan</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <footer class="mt-auto pt-3 text-center relative z-10">
-      <a href="https://jadibotdan.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-slate-900 font-extrabold text-sm hover:opacity-80 transition">
-        <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
-        </svg>
-        jadibotdan.<span class="text-brand-red">vercel.app</span>
-      </a>
-      <p class="text-[9.5px] font-semibold text-slate-400 mt-1">
-        • &copy; 2026 JADIBOTDAN — Bot WhatsApp Serba Bisa •
-      </p>
-    </footer>
-  </main>
-
-  <!-- MODAL MENU BOT -->
-  <div id="menuModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="pop-in w-full max-w-[380px] bg-white rounded-3xl p-5 shadow-2xl border-2 border-rose-100">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 class="font-display font-black italic text-2xl text-slate-900 leading-none">
-            MENU <span class="text-brand-red">BOTDAN</span>
-          </h3>
-          <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Daftar perintah bot siap pakai di WA</p>
-        </div>
-        <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 font-bold flex items-center justify-center cursor-pointer">✕</button>
-      </div>
-      <div class="space-y-2 text-xs">
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.menu</span><span class="text-slate-600 font-medium">Tampilkan menu utama</span></div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.allmenu</span><span class="text-slate-600 font-medium">Lihat semua fitur lengkap</span></div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.sticker</span><span class="text-slate-600 font-medium">Ubah foto/video jadi stiker</span></div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.ai</span><span class="text-slate-600 font-medium">Tanya jawab AI cepat</span></div>
-        <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2"><span class="font-extrabold text-brand-red">.ping</span><span class="text-slate-600 font-medium">Cek kecepatan respon bot</span></div>
-      </div>
-      <button id="btnModalOk" type="button" class="btn-glossy-red w-full mt-4 py-2.5 rounded-full text-white font-display font-black italic text-lg tracking-wider cursor-pointer">SIAP, GAS!</button>
+  <div class="hero-area">
+    <img class="hero" src="hero-dan.png" alt="Hero Dan">
+    <h1>JADI BOT <span>SEKARANG</span></h1>
+    <p class="sub">Hubungkan WhatsApp kamu <b>jadi bot</b> dalam hitungan detik.</p>
+    <div class="fitur">
+      <div><i>⚡</i>Instan</div>
+      <div><i>🛡️</i>Aman</div>
+      <div><i>🎧</i>24/7 Online</div>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5">
-    <span>✅</span> <span id="toastText">Tersalin!</span>
+  <div class="panel">
+    <img class="chibi-atas" src="chibi-tengkurep.png" alt="Chibi Atas">
+    <img class="chibi-kiri" src="chibi-jinjing.png" alt="Chibi Kiri">
+
+    <!-- FORM INPUT -->
+    <div id="formArea">
+      <div class="label"><span>Nomor WhatsApp</span><i>● Aktif &amp; terhubung</i></div>
+      <div class="input-box">
+        <span class="wa-dot">💬</span>
+        <input id="nomor" type="tel" placeholder="628xxxxxxxxxx" inputmode="numeric" maxlength="16">
+      </div>
+      <div class="err" id="errMsg"></div>
+      <button class="btn-main" id="btnPair" onclick="pairing()">🔗 MINTA PAIRING CODE →</button>
+    </div>
+
+    <!-- HASIL KODE -->
+    <div class="code" id="hasil">
+      <div class="label"><span id="labelNo">628xxx</span><i>● Siap ditautkan</i></div>
+      <div class="code-box" onclick="salinKode()" title="Klik untuk salin">
+        <b id="kode">---- ----</b>
+      </div>
+      <small id="timer">Berlaku 60 detik</small>
+      <button class="btn-main" onclick="salinKode()" id="btnSalin">SALIN CODE</button>
+      <button class="btn-sec" onclick="resetForm()">↻ MINTA CODE BARU</button>
+      <button class="status-link" onclick="cekStatus()">Sudah ditautkan? Cek Status →</button>
+    </div>
+
+    <div class="bawah">
+      <span><b>&lt;/&gt;</b> Pairing Cepat</span>
+      <span><b>◷</b> Tanpa Ribet</span>
+      <span><b>♥</b> Gratis Digunakan</span>
+    </div>
   </div>
 
-  <script>
-    const CONFIG = {
-      API_BASE_URL: '',
-      CODE_DURATION_SECONDS: 60
-    };
+  <div class="footer">
+    jadibotdan<span>.vercel.app</span>
+    <small>• &copy; 2026 JADIBOTDAN — Bot WhatsApp Serba Bisa •</small>
+  </div>
+</div>
 
-    let state = { currentPage: 1, phone: '', pairingCode: '', timer: CONFIG.CODE_DURATION_SECONDS, timerInterval: null };
+<script>
+let currentPhone = '';
+let currentCode = '';
+let timerInt = null;
 
-    const appEl = document.getElementById('app');
-    const heroCopyContainer = document.getElementById('heroCopyContainer');
-    const heroParallax = document.getElementById('heroParallax');
-    const heroImg = document.getElementById('heroImg');
-    const chibiHugging = document.getElementById('chibiHugging');
-    const glassPanel = document.getElementById('glassPanel');
-    const page1 = document.getElementById('page1');
-    const page2 = document.getElementById('page2');
-    const page3 = document.getElementById('page3');
-    const waInput = document.getElementById('waInput');
-    const errorMsg = document.getElementById('errorMsg');
-    const errorText = document.getElementById('errorText');
-    const btnRequestCode = document.getElementById('btnRequestCode');
-    const btnReqIcon = document.getElementById('btnReqIcon');
-    const btnReqLoader = document.getElementById('btnReqLoader');
-    const btnReqText = document.getElementById('btnReqText');
-    const displayNumberP2 = document.getElementById('displayNumberP2');
-    const pairingCodeText = document.getElementById('pairingCodeText');
-    const timerInline = document.getElementById('timerInline');
-    const btnCopyCode = document.getElementById('btnCopyCode');
-    const btnCopyLabel = document.getElementById('btnCopyLabel');
-    const copyCodeBox = document.getElementById('copyCodeBox');
-    const btnRegenerate = document.getElementById('btnRegenerate');
-    const btnCheckStatus = document.getElementById('btnCheckStatus');
-    const displayNumberP3 = document.getElementById('displayNumberP3');
-    const btnOpenMenu = document.getElementById('btnOpenMenu');
-    const btnRestart = document.getElementById('btnRestart');
-    const menuModal = document.getElementById('menuModal');
-    const btnCloseModal = document.getElementById('btnCloseModal');
-    const btnModalOk = document.getElementById('btnModalOk');
-    const toast = document.getElementById('toast');
-    const toastText = document.getElementById('toastText');
+function showErr(msg){
+  const el = document.getElementById('errMsg');
+  el.textContent = '⚠️ ' + msg;
+  el.style.display = 'block';
+}
 
-    function renderHeroCopy(page) {
-      if (page === 1) {
-        heroCopyContainer.innerHTML = `
-          <h1 class="font-display font-black italic uppercase leading-[0.88] tracking-tight">
-            <span class="block text-[40px] text-slate-900">JADI BOT</span>
-            <span class="block text-[42px] text-brand-red">SEKARANG</span>
-          </h1>
-          <div class="w-28 h-[3px] bg-gradient-to-r from-brand-red to-transparent rounded-full my-1.5"></div>
-          <p class="text-[11.5px] font-semibold text-slate-600 leading-snug pr-2">
-            Hubungkan WhatsApp kamu <span class="text-brand-red font-extrabold">jadi bot</span> dalam hitungan detik.
-          </p>
-          <div class="flex items-center gap-3 mt-3">
-            <div class="flex flex-col items-center"><div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">⚡</div><span class="text-[9px] font-bold text-slate-600 mt-1">Instan</span></div>
-            <div class="flex flex-col items-center"><div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">🛡️</div><span class="text-[9px] font-bold text-slate-600 mt-1">Aman</span></div>
-            <div class="flex flex-col items-center"><div class="w-7 h-7 rounded-full bg-rose-100/90 text-brand-red flex items-center justify-center text-xs shadow-sm">🎧</div><span class="text-[9px] font-bold text-slate-600 mt-1">24/7 Online</span></div>
-          </div>`;
-      } else if (page === 2) {
-        heroCopyContainer.innerHTML = `
-          <h1 class="font-display font-black italic uppercase leading-[0.86] tracking-tight">
-            <span class="block text-[33px] text-slate-900">PAIRING CODE</span>
-            <span class="block text-[64px] text-brand-red leading-[0.8]">LU</span>
-          </h1>
-          <p class="text-[11px] font-semibold text-slate-600 mt-2">Code pairing kamu <span class="text-brand-red font-extrabold">sudah siap!</span></p>
-          <div class="inline-flex items-center gap-1.5 mt-2 bg-white/90 border border-rose-200 rounded-full px-2.5 py-1 shadow-sm">
-            <span class="text-brand-red text-xs">🕒</span>
-            <span class="text-[10.5px] font-bold text-slate-700">Code berlaku <strong id="timerPill" class="text-brand-red">${state.timer} detik</strong></span>
-          </div>`;
-      } else if (page === 3) {
-        heroCopyContainer.innerHTML = `
-          <h1 class="font-display font-black italic uppercase leading-[0.86] tracking-tight">
-            <span class="block text-[32px] text-slate-900">BOT BERHASIL</span>
-            <span class="block text-[54px] text-brand-red leading-[0.82]">AKTIF</span>
-          </h1>
-          <p class="text-[10.5px] font-semibold text-slate-600 mt-2 leading-snug pr-1">Selamat! Nomor WhatsApp kamu <span class="text-brand-red font-extrabold">sudah terhubung</span> dan siap digunakan.</p>
-          <div class="mt-2.5 flex items-center justify-start pl-3">
-            <div class="check-pop relative w-14 h-14 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-400/50 border-2 border-white">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            </div>
-          </div>`;
-      }
-    }
+function resetForm(){
+  clearInterval(timerInt);
+  document.getElementById('hasil').style.display = 'none';
+  document.getElementById('formArea').style.display = 'block';
+  document.getElementById('errMsg').style.display = 'none';
+}
 
-    function goToPage(num) {
-      state.currentPage = num;
-      appEl.classList.toggle('state-code', num === 2);
-      page1.classList.add('hidden'); page2.classList.add('hidden'); page3.classList.add('hidden');
-      renderHeroCopy(num);
-      if (num === 1) { stopTimer(); page1.classList.remove('hidden'); page1.classList.add('page-enter'); }
-      else if (num === 2) {
-        displayNumberP2.textContent = state.phone; pairingCodeText.textContent = state.pairingCode;
-        copyCodeBox.classList.remove('pop-in'); void copyCodeBox.offsetWidth; copyCodeBox.classList.add('pop-in');
-        page2.classList.remove('hidden'); page2.classList.add('page-enter'); startTimer();
-      } else if (num === 3) {
-        stopTimer(); displayNumberP3.textContent = state.phone;
-        page3.classList.remove('hidden'); page3.classList.add('page-enter'); launchConfetti();
-      }
-    }
+function salinKode(){
+  if (!currentCode) return;
+  navigator.clipboard?.writeText(currentCode).catch(()=>{});
+  const btn = document.getElementById('btnSalin');
+  btn.textContent = '✅ TERSALIN!';
+  setTimeout(()=> btn.textContent = 'SALIN CODE', 1800);
+}
 
-    async function requestPairingFromServer(phone) {
-      const res = await fetch('/api/pair', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok || !data.code) {
-        throw new Error(data.error || `Gagal mengambil kode (${res.status})`);
-      }
-      return data.code;
-    }
+async function pairing(){
+  const raw = document.getElementById('nomor').value.replace(/\D/g,'');
+  const n = raw.startsWith('08') ? '62' + raw.slice(1) : raw;
+  const errEl = document.getElementById('errMsg');
+  errEl.style.display = 'none';
 
-    function startTimer() {
-      stopTimer(); state.timer = CONFIG.CODE_DURATION_SECONDS; updateTimerUI();
-      state.timerInterval = setInterval(() => {
-        state.timer -= 1;
-        if (state.timer <= 0) { state.timer = 0; updateTimerUI(); stopTimer(); showToast('Kode kadaluarsa, silakan minta code baru'); return; }
-        updateTimerUI();
-      }, 1000);
-    }
-    function stopTimer() { if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; } }
-    function updateTimerUI() { timerInline.textContent = state.timer; const pill = document.getElementById('timerPill'); if (pill) pill.textContent = `${state.timer} detik`; }
-    function showError(msg) { errorText.textContent = msg; errorMsg.classList.remove('hidden'); glassPanel.classList.remove('shake'); void glassPanel.offsetWidth; glassPanel.classList.add('shake'); }
-    function showToast(msg) { toastText.textContent = msg; toast.classList.remove('hidden'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400); }
+  if(!n.startsWith('62') || n.length < 9){
+    return showErr('Nomornya salah, pake format 628xxx');
+  }
 
-    function launchConfetti() {
-      const colors = ['#E11D48', '#FF1E38', '#FFFFFF', '#FDA4AF', '#FB7185'];
-      for (let i = 0; i < 42; i++) {
-        const piece = document.createElement('div'); piece.className = 'confetti-piece';
-        piece.style.left = `${Math.random() * 100}vw`; piece.style.backgroundColor = colors[i % colors.length];
-        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
-        piece.style.animationDelay = `${Math.random() * 0.35}s`;
-        document.body.appendChild(piece); setTimeout(() => piece.remove(), 2500);
-      }
-    }
+  const btn = document.getElementById('btnPair');
+  btn.disabled = true;
+  btn.textContent = '⏳ MEMPROSES...';
 
-    function copyText(text) {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
-      showToast('Tersalin!'); btnCopyLabel.textContent = 'TERSALIN!'; setTimeout(() => { btnCopyLabel.textContent = 'SALIN CODE'; }, 1800);
-    }
-
-    waInput.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); errorMsg.classList.add('hidden'); });
-
-    btnRequestCode.addEventListener('click', async () => {
-      const num = waInput.value.trim();
-      if (!num || !num.startsWith('62') || num.length < 9) { showError('Nomor harus mulai 62'); return; }
-      errorMsg.classList.add('hidden'); btnRequestCode.disabled = true; btnReqIcon.classList.add('hidden');
-      btnReqLoader.classList.remove('hidden'); btnReqText.textContent = 'MEMPROSES...';
-      heroImg.classList.add('hero-excited'); chibiHugging.classList.add('chibi-happy');
-      state.phone = num;
-      try {
-        const realCode = await requestPairingFromServer(num);
-        state.pairingCode = realCode; goToPage(2);
-      } catch (err) {
-        showError(err.message || 'Gagal menghubungi server API');
-      } finally {
-        btnRequestCode.disabled = false; btnReqIcon.classList.remove('hidden'); btnReqLoader.classList.add('hidden');
-        btnReqText.textContent = 'MINTA PAIRING CODE'; heroImg.classList.remove('hero-excited'); chibiHugging.classList.remove('chibi-happy');
-      }
+  try {
+    const res = await fetch('/api/pair', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: n })
     });
-
-    btnCopyCode.addEventListener('click', () => copyText(state.pairingCode));
-    copyCodeBox.addEventListener('click', () => copyText(state.pairingCode));
-
-    btnRegenerate.addEventListener('click', async () => {
-      showToast('Meminta kode baru...');
-      try {
-        const realCode = await requestPairingFromServer(state.phone);
-        state.pairingCode = realCode; pairingCodeText.textContent = realCode;
-        copyCodeBox.classList.remove('pop-in'); void copyCodeBox.offsetWidth; copyCodeBox.classList.add('pop-in');
-        startTimer(); showToast('Code baru siap!');
-      } catch (err) { showToast(err.message || 'Gagal meminta code baru'); }
-    });
-
-    btnCheckStatus.addEventListener('click', async () => {
-      showToast('Mengecek status koneksi...');
-      try {
-        const res = await fetch(`/api/status?phone=${state.phone}`);
-        const data = await res.json();
-        if (data.connected) goToPage(3);
-        else showToast('Belum terhubung, pastikan kode sudah dimasukkan di WA');
-      } catch (e) { showToast('Gagal cek status'); }
-    });
-
-    btnOpenMenu.addEventListener('click', () => menuModal.classList.remove('hidden'));
-    btnCloseModal.addEventListener('click', () => menuModal.classList.add('hidden'));
-    btnModalOk.addEventListener('click', () => menuModal.classList.add('hidden'));
-    btnRestart.addEventListener('click', () => { waInput.value = ''; errorMsg.classList.add('hidden'); goToPage(1); });
-
-    function applyParallax(nx, ny) {
-      const cx = Math.max(-1, Math.min(1, nx)); const cy = Math.max(-1, Math.min(1, ny));
-      heroParallax.style.transform = `translate3d(${cx * 6}px, ${cy * 5}px, 0) rotate(${cx * 1.4}deg)`;
+    const data = await res.json().catch(()=>({}));
+    if (!res.ok || !data.ok || !data.code) {
+      throw new Error(data.error || 'Gagal meminta kode dari server');
     }
-    window.addEventListener('mousemove', (e) => applyParallax((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1));
-    window.addEventListener('touchmove', (e) => { if (e.touches?.[0]) applyParallax((e.touches[0].clientX / window.innerWidth) * 2 - 1, (e.touches[0].clientY / window.innerHeight) * 2 - 1); }, { passive: true });
 
-    renderHeroCopy(1);
-  </script>
+    currentPhone = n;
+    currentCode = data.code;
+    document.getElementById('labelNo').textContent = n;
+    document.getElementById('kode').textContent = data.code;
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('hasil').style.display = 'block';
+
+    clearInterval(timerInt);
+    let t = 60, el = document.getElementById('timer');
+    el.textContent = 'Berlaku ' + t + ' detik';
+    timerInt = setInterval(()=>{
+      t--;
+      if(t < 0){
+        clearInterval(timerInt);
+        el.textContent = 'Code expired, minta lagi';
+      } else {
+        el.textContent = 'Berlaku ' + t + ' detik';
+      }
+    }, 1000);
+  } catch (e) {
+    showErr(e.message || 'Gagal menghubungi server API');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔗 MINTA PAIRING CODE →';
+  }
+}
+
+async function cekStatus(){
+  if (!currentPhone) return;
+  try {
+    const res = await fetch('/api/status?phone=' + encodeURIComponent(currentPhone));
+    const data = await res.json();
+    if (data.connected) {
+      alert('✅ Bot WhatsApp ' + currentPhone + ' sudah AKTIF & terhubung!');
+    } else {
+      alert('Belum terhubung. Pastikan kode ' + currentCode + ' sudah dimasukkan di WhatsApp.');
+    }
+  } catch {
+    alert('Gagal mengecek status koneksi.');
+  }
+}
+</script>
 </body>
 </html>
