@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JADIBOTDAN — Slot Pairing & Bot Hub</title>
+<style>
+  :root {
+    --bg: #0c0608;
+    --surface: #180d11;
+    --accent: #ff1e56;
+    --accent-glow: rgba(255, 30, 86, 0.55);
+    --fire: #00d4ff;
+    --fire-core: #7ef9ff;
+    --fire-deep: #0051ff;
+    --text: #fff;
+    --muted: #b8a0a8;
+    --ok: #25d366;
+    --warn: #ffb020;
+    --err: #ff2e4c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    background:
+      linear-gradient(rgba(12, 6, 8, 0.84), rgba(12, 6, 8, 0.92)),
+      url('./backgoo.jpg') center/cover no-repeat fixed,
+      radial-gradient(circle at 50% 0%, #2a0c15 0%, var(--bg) 65%);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ==================== OVERLAY + HUD GACHA ==================== */
+  .spin-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(3, 4, 12, 0.86);
+    backdrop-filter: blur(5px);
+    z-index: 15; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 15vh 16px 0;
+  }
+  .spin-backdrop.active { opacity: 1; }
+  .gacha-banner { width: 100%; max-width: 380px; text-align: center; }
+  .gacha-sub { font-size: 11.5px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--fire-core); margin-bottom: 6px; }
+  .gacha-title {
+    font-size: clamp(20px, 6.2vw, 34px);
+    font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #fff; white-space: nowrap; padding: 0 8px;
+    text-shadow: 0 0 18px var(--fire), 0 0 36px var(--fire-deep);
+  }
+  .gacha-title.is-rolling { animation: pulseText 0.4s infinite alternate; }
+  .gacha-title.is-win { animation: winPop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.35) forwards; }
+  @keyframes pulseText { from { opacity: 0.55; transform: scale(0.97); } to { opacity: 1; transform: scale(1.02); } }
+  @keyframes winPop { 0% { transform: scale(0.85); opacity: 0.7; } 100% { transform: scale(1.05); opacity: 1; } }
+
+  /* ==================== HEADER ==================== */
+  header {
+    padding: 14px 16px; display: flex; justify-content: space-between;
+    align-items: center; position: relative; z-index: 10;
+  }
+  .brand { font-weight: 900; letter-spacing: 1px; font-size: 15px; color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
+  .brand span { color: #fff; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .srv-pill {
+    font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #25d366; box-shadow: 0 0 8px #25d366; }
+  .dot-live.off { background: #ff2e4c; box-shadow: 0 0 8px #ff2e4c; }
+  .hdr-icon-btn {
+    position: relative; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+    color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .hdr-icon-btn svg { width: 17px; height: 17px; stroke: #fff; stroke-width: 1.9; fill: none; }
+  .hdr-icon-btn.active-chat { border-color: rgba(37,211,102,0.6); background: rgba(37,211,102,0.14); }
+  .hdr-icon-btn.active-chat svg { stroke: #79ffa8; }
+
+  /* ==================== STAGE TENGAH ==================== */
+  .stage {
+    position: absolute; inset: 60px 0 0 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 18px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .stage.expanded { align-items: center; padding-bottom: 85px; }
+  .stage.hidden-spin { opacity: 0; transform: scale(0.92); pointer-events: none; }
+  .page-card {
+    width: 100%; max-width: 350px;
+    background: linear-gradient(160deg, rgba(35,16,22,0.92), rgba(14,7,10,0.96));
+    border: 1px solid rgba(255,30,86,0.4); border-radius: 22px;
+    padding: 22px 20px; text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.75), 0 0 28px rgba(255,30,86,0.16);
+    backdrop-filter: blur(8px);
+  }
+  .card-icon-wrap {
+    width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 18px;
+    background: rgba(255, 30, 86, 0.14); border: 1px solid rgba(255, 30, 86, 0.45);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 22px rgba(255, 30, 86, 0.25);
+  }
+  .card-icon-wrap svg { width: 30px; height: 30px; stroke: #ff5b84; stroke-width: 1.8; fill: none; }
+  .card-title { font-size: 21px; font-weight: 900; letter-spacing: 0.8px; margin-bottom: 6px; text-transform: uppercase; }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+  .card-btns { display: flex; justify-content: center; gap: 8px; }
+  .open-btn {
+    background: var(--accent); color: #fff; border: none; padding: 10px 22px;
+    border-radius: 999px; font-weight: 800; font-size: 12.5px; letter-spacing: 0.6px;
+    box-shadow: 0 6px 20px var(--accent-glow); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .open-btn.secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,30,86,0.55); box-shadow: none; }
+  .open-btn:disabled { opacity: 0.55; }
+  .open-btn svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 2; fill: none; }
+
+  /* ==================== RODA NAVIGASI ==================== */
+  .wheel-drawer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    display: flex; flex-direction: column; align-items: center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wheel-drawer.collapsed { transform: translateY(232px); }
+  .wheel-drawer.spin-mode { transform: translateY(-25vh) scale(1.12); }
+  .wheel-drawer.spin-mode .drawer-handle,
+  .wheel-drawer.spin-mode .nav-arrow { opacity: 0; pointer-events: none; }
+  .drawer-handle {
+    background: linear-gradient(180deg, rgba(255,30,86,0.95), rgba(140,12,46,0.95));
+    border: 1.5px solid rgba(255,255,255,0.6); border-bottom: none;
+    border-radius: 18px 18px 0 0; padding: 6px 22px 5px;
+    display: flex; align-items: center; gap: 8px;
+    color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px;
+    text-transform: uppercase; cursor: pointer; z-index: 25;
+  }
+  .wheel-drawer.collapsed .drawer-handle .chevron { transform: rotate(180deg); }
+  .wheel-wrapper {
+    position: relative; height: 232px; width: 100%;
+    overflow: hidden; display: flex; justify-content: center; align-items: flex-end;
+    background: linear-gradient(180deg, rgba(12,6,8,0) 0%, rgba(12,6,8,0.92) 42%, #0a0406 100%);
+    touch-action: none;
+  }
+  .wheel-drawer.spin-mode .wheel-wrapper { overflow: visible; background: transparent; }
+  .wheel-pointer {
+    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+    border-left: 8px solid transparent; border-right: 8px solid transparent;
+    border-top: 12px solid #fff; filter: drop-shadow(0 0 8px var(--accent));
+    z-index: 12; pointer-events: none;
+  }
+  .wheel-drawer.spin-mode .wheel-pointer { border-top-color: var(--fire-core); filter: drop-shadow(0 0 12px var(--fire)); }
+  .fire-frame {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 104px; border-radius: 16px; z-index: 11; pointer-events: none;
+    opacity: 0; border: 2.5px solid var(--fire-core);
+    box-shadow: 0 0 14px var(--fire), 0 0 28px var(--fire-deep), inset 0 0 10px rgba(0, 212, 255, 0.55);
+  }
+  .wheel-drawer.spin-mode .fire-frame { opacity: 1; animation: blueFireFlicker 0.14s infinite alternate; }
+  @keyframes blueFireFlicker {
+    0% { box-shadow: 0 -6px 18px var(--fire), 0 0 26px var(--fire-deep); transform: translateX(-50%) scale(1); }
+    100% { box-shadow: 0 -14px 28px var(--fire-core), 0 0 40px var(--fire-deep); transform: translateX(-50%) scale(1.03); }
+  }
+  .spark-layer { position: absolute; top: 70px; left: 50%; width: 0; height: 0; z-index: 15; pointer-events: none; }
+  .spark {
+    position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 10px var(--fire), 0 0 18px var(--fire-deep);
+    animation: sparkBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes sparkBurst { 0% { transform: translate(0,0) scale(1.3); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0.1); opacity: 0; } }
+  .wheel-arc {
+    position: absolute; bottom: -232px; width: 440px; height: 440px; border-radius: 50%;
+    background: conic-gradient(from -45deg, #ff1e56, #8f0e32, #1a070d, #8f0e32, #ff1e56);
+    border: 4px solid rgba(255,255,255,0.2);
+    box-shadow: 0 -10px 35px rgba(255,30,86,0.35), inset 0 0 40px rgba(0,0,0,0.85);
+    will-change: transform;
+  }
+  .wheel-inner-hole {
+    position: absolute; bottom: -268px; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, #18090d 0%, #090305 100%);
+    border: 2px solid rgba(255,30,86,0.75); z-index: 4;
+    display: flex; justify-content: center; padding-top: 14px; pointer-events: none;
+  }
+  .wheel-active-badge {
+    height: fit-content; background: var(--accent); color: #fff;
+    padding: 5px 16px; border-radius: 999px; font-size: 11.5px; font-weight: 900;
+    letter-spacing: 1px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.75);
+  }
+  .wheel-drawer.spin-mode .wheel-active-badge { background: linear-gradient(90deg, #0077ff, #00d4ff); }
+  .wheel-item {
+    position: absolute; left: 50%; top: 50%; width: 86px; height: 94px;
+    margin-left: -43px; margin-top: -47px;
+    background: rgba(16, 7, 10, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px; padding: 6px; cursor: pointer;
+  }
+  .wheel-drawer.is-bluring .wheel-item:not(.active) { filter: blur(1.4px) brightness(0.75); }
+  .wheel-item svg { width: 24px; height: 24px; stroke: #e8d8dd; stroke-width: 1.9; fill: none; }
+  .wheel-item .lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #f5e9ed; text-align: center; }
+  .wheel-item.active { background: linear-gradient(180deg, #ff1e56, #8f0a2b); border-color: #fff; box-shadow: 0 0 24px var(--accent-glow); }
+  .wheel-drawer.spin-mode .wheel-item.active { background: linear-gradient(180deg, #0b2640, #051120); border-color: var(--fire-core); }
+  .nav-arrow {
+    position: absolute; bottom: 90px; z-index: 6; width: 40px; height: 40px;
+    border-radius: 50%; background: rgba(255, 30, 86, 0.35); border: 1.5px solid #fff;
+    color: #fff; font-size: 20px; font-weight: bold; display: flex;
+    align-items: center; justify-content: center; cursor: pointer;
+  }
+  .nav-prev { left: 16px; }
+  .nav-next { right: 16px; }
+
+  /* ==================== HALAMAN FITUR FULLSCREEN ==================== */
+  .feature-view {
+    position: fixed; inset: 0; z-index: 50;
+    background: radial-gradient(circle at 50% 0%, #2a0c15 0%, #0b0507 65%);
+    display: flex; flex-direction: column;
+    transform: translateY(100%); opacity: 0; pointer-events: none;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+  .feature-view.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .fv-head {
+    padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(15, 7, 10, 0.9);
+  }
+  .fv-left { display: flex; align-items: center; gap: 10px; }
+  .fv-back {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,30,86,0.5);
+    color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .fv-title { font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; }
+  .fv-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,30,86,0.2); border: 1px solid rgba(255,30,86,0.5); color: #ffd1dc; }
+  .fv-body {
+    flex: 1; overflow-y: auto; padding: 14px 14px 28px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .panel { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.11); border-radius: 16px; padding: 14px; }
+  .panel h4 { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; color: #ff6b92; text-transform: uppercase; letter-spacing: 0.6px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-box { background: rgba(0,0,0,0.42); border-radius: 12px; padding: 12px 6px; text-align: center; border: 1px solid rgba(255,30,86,0.25); }
+  .stat-val { font-size: 16px; font-weight: 900; color: #fff; }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .row-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 12.5px; }
+  .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .fv-input { width: 100%; background: rgba(0,0,0,0.48); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none; user-select: text; }
+  .fv-btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .fv-btn.alt { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); }
+  .fv-btn.ok { background: rgba(37,211,102,0.18); border: 1px solid #25d366; color: #79ffa8; }
+  .toggle-sw { width: 40px; height: 22px; background: rgba(255,255,255,0.2); border-radius: 999px; position: relative; cursor: pointer; flex-shrink: 0; }
+  .toggle-sw.on { background: var(--accent); }
+  .toggle-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
+  .toggle-sw.on::after { transform: translateX(18px); }
+
+  /* ==================== PAIRING CODE SLOT MACHINE (4-4 ERROR WARNA) ==================== */
+  .slot-wrap {
+    margin: 12px 0;
+    padding: 14px 10px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.55);
+    border: 1.5px solid rgba(255,255,255,0.16);
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .slot-wrap.success { border-color: #25d366; box-shadow: 0 0 20px rgba(37,211,102,0.45); }
+  .slot-wrap.error-red { border-color: #ff2e4c; box-shadow: 0 0 22px rgba(255,46,76,0.55); animation: slotShake 0.38s ease; }
+  .slot-wrap.error-orange { border-color: #ff8c00; box-shadow: 0 0 22px rgba(255,140,0,0.55); animation: slotShake 0.38s ease; }
+  .slot-wrap.error-yellow { border-color: #ffd166; box-shadow: 0 0 22px rgba(255,209,102,0.55); animation: slotShake 0.38s ease; }
+  @keyframes slotShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .slot-row { display: flex; justify-content: center; align-items: center; gap: 5px; min-height: 46px; }
+  .slot-box {
+    width: 31px; height: 42px; border-radius: 8px;
+    background: linear-gradient(180deg, #1b0e14, #0c0609);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: monospace; font-size: 19px; font-weight: 900; color: #fff;
+  }
+  .slot-box.spinning { border-color: #00d4ff; color: #7ef9ff; box-shadow: 0 0 8px rgba(0,212,255,0.45); }
+  .slot-box.locked-ok { border-color: #25d366; color: #79ffa8; box-shadow: 0 0 10px rgba(37,211,102,0.5); }
+  .slot-box.locked-red { border-color: #ff2e4c; color: #ff4d6d; box-shadow: 0 0 12px rgba(255,46,76,0.65); }
+  .slot-box.locked-orange { border-color: #ff8c00; color: #ffaa44; box-shadow: 0 0 12px rgba(255,140,0,0.65); }
+  .slot-box.locked-yellow { border-color: #ffd166; color: #ffe08a; box-shadow: 0 0 12px rgba(255,209,102,0.65); }
+  .slot-dash { font-weight: 900; color: var(--muted); font-size: 18px; }
+  .slot-msg { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); min-height: 18px; }
+  .slot-msg.ok-tag { color: #79ffa8; }
+  .slot-msg.red-tag { color: #ff4d6d; }
+  .slot-msg.orange-tag { color: #ffaa44; }
+  .slot-msg.yellow-tag { color: #ffe08a; }
+  .sim-err-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: center; }
+  .sim-chip { font-size: 10.5px; padding: 5px 9px; border-radius: 999px; background: rgba(255,46,76,0.14); border: 1px solid rgba(255,46,76,0.45); color: #ff99a8; cursor: pointer; }
+
+  /* ==================== LIVE CHAT CS DAN ==================== */
+  .chat-overlay {
+    position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .chat-overlay.open { opacity: 1; pointer-events: auto; }
+  .chat-panel {
+    width: 100%; max-width: 440px; height: 76vh;
+    background: linear-gradient(180deg, #1b0b11 0%, #0e0609 100%);
+    border: 1px solid rgba(255,30,86,0.5); border-bottom: none;
+    border-radius: 24px 24px 0 0; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .chat-head { padding: 14px 16px; background: rgba(255,30,86,0.14); border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+  .chat-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 10px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.45; }
+  .msg.bot { align-self: flex-start; background: rgba(255,255,255,0.08); }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #ff1e56, #a81036); }
+  .chat-input-bar { display: flex; gap: 8px; padding: 10px 12px 16px; background: rgba(0,0,0,0.4); }
+  .chat-input-bar input { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 10px 14px; color: #fff; font-size: 13px; outline: none; user-select: text; }
+</style>
+</head>
+<body>
+
+  <div class="spin-backdrop" id="spinBackdrop">
+    <div class="gacha-banner">
+      <div class="gacha-sub" id="gachaSub">GACHA MENU</div>
+      <div class="gacha-title" id="gachaTitle">ACAK...</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">JADI<span>BOTDAN</span></div>
+    <div class="header-actions">
+      <div class="srv-pill"><span class="dot-live" id="srvDot"></span><span id="srvTxt">CEK...</span></div>
+      <button class="hdr-icon-btn active-chat" onclick="toggleChat(true)" title="CHATDAN CS">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="hdr-icon-btn" id="sfxToggle" title="SFX">
+        <svg id="sfxSvg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="page-card">
+      <div class="card-icon-wrap" id="cardIconWrap"></div>
+      <div class="card-title" id="cardTitle">HOME</div>
+      <div class="card-desc" id="cardDesc">Ringkasan status bot aktif, slot jadibot, dan info server node.jkt48node.id:3534.</div>
+      <div class="card-btns">
+        <button class="open-btn" id="openBtn">BUKA FITUR</button>
+        <button class="open-btn secondary" id="spinBtn" onclick="spinRandom()">
+          <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg>
+          ACAK
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="wheel-drawer" id="wheelDrawer">
+    <button class="drawer-handle" onclick="toggleDrawer()"><span id="handleText">MENU: HOME</span><span class="chevron">▼</span></button>
+    <div class="wheel-wrapper">
+      <div class="wheel-pointer"></div>
+      <div class="fire-frame"></div>
+      <div class="spark-layer" id="sparkLayer"></div>
+      <button class="nav-arrow nav-prev" onclick="rotateWheel(-1)">‹</button>
+      <button class="nav-arrow nav-next" onclick="rotateWheel(1)">›</button>
+      <div class="wheel-arc" id="wheelArc"></div>
+      <div class="wheel-inner-hole"><div class="wheel-active-badge" id="wheelLabel">HOME</div></div>
+    </div>
+  </div>
+
+  <section class="feature-view" id="featureView">
+    <div class="fv-head">
+      <div class="fv-left">
+        <button class="fv-back" onclick="closeFeature()">← Roda</button>
+        <div class="fv-title" id="fvTitle">HOME</div>
+      </div>
+      <div class="fv-badge" id="fvBadge">Port 3534</div>
+    </div>
+    <div class="fv-body" id="fvBody"></div>
+  </section>
+
+  <div class="chat-overlay" id="chatOverlay" onclick="if(event.target===this) toggleChat(false)">
+    <div class="chat-panel">
+      <div class="chat-head"><b>CHATDAN • CS Auto-Fix</b><button class="fv-back" onclick="toggleChat(false)">×</button></div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg bot">Halo! Kalau bot kamu error atau gagal pairing, ketik <b>error</b> lalu kirim nomor WA bot kamu di sini ya.</div>
+      </div>
+      <div class="chat-input-bar">
+        <input type="text" id="chatInput" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter') sendChat()">
+        <button class="fv-btn" onclick="sendChat()">KIRIM</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const icons = {
+    home: `<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>`,
+    dashboard: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>`,
+    jadibot: `<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+    store: `<svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>`,
+    command: `<svg viewBox="0 0 24 24"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="13" y1="5" x2="11" y2="19"/></svg>`,
+    status: `<svg viewBox="0 0 24 24"><polyline points="2 12 6 12 9 4 14 20 17 12 22 12"/></svg>`,
+    setting: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+  };
+
+  const pages = [
+    { name: "Home", icon: icons.home, desc: "Ringkasan status bot aktif, slot jadibot, dan info server node.jkt48node.id:3534." },
+    { name: "Dashboard", icon: icons.dashboard, desc: "Daftar bot yang aktif dari /api/status + tombol stop sesi (/api/stop)." },
+    { name: "Jadibot", icon: icons.jadibot, desc: "Minta 8-digit pairing code asli dari /api/pair dengan animasi slot 4-4." },
+    { name: "Store", icon: icons.store, desc: "Paket Jadibot FREE, PREM, & OWN KEDUA langsung order ke WhatsApp Danz." },
+    { name: "Command", icon: icons.command, desc: "Katalog command bot lengkap (.menu, .play, .sticker, .ai, dll)." },
+    { name: "Status", icon: icons.status, desc: "Cek koneksi real-time proxy Vercel ke backend port 3534." },
+    { name: "Setting", icon: icons.setting, desc: "Pengaturan tampilan, mode bot, dan info owner." }
+  ];
+
+  let liveBots = [];
+  let onlineCount = 0;
+  let serverOnline = false;
+  let lastPairCode = "";
+  let slotTimer = null;
+  let cdTimer = null;
+  let pairPollTimer = null;
+  let cooldownLeft = 0;
+
+  const total = pages.length, stepAngle = 360 / total, radius = 165;
+  let currentIndex = 0, currentRotation = 0, lastTickIndex = 0;
+  let sfxEnabled = true, isCollapsed = false, isSpinning = false, animId = null;
+
+  const backdropEl = document.getElementById('spinBackdrop');
+  const gachaSub = document.getElementById('gachaSub');
+  const gachaTitle = document.getElementById('gachaTitle');
+  const sparkLayer = document.getElementById('sparkLayer');
+  const arcEl = document.getElementById('wheelArc');
+  const cardIconWrap = document.getElementById('cardIconWrap');
+  const sfxBtn = document.getElementById('sfxToggle');
+  const sfxSvg = document.getElementById('sfxSvg');
+  const spinBtn = document.getElementById('spinBtn');
+  const drawerEl = document.getElementById('wheelDrawer');
+  const stageEl = document.getElementById('stage');
+  const featureView = document.getElementById('featureView');
+  const fvTitle = document.getElementById('fvTitle');
+  const fvBody = document.getElementById('fvBody');
+  const fvBadge = document.getElementById('fvBadge');
+
+  cardIconWrap.innerHTML = pages[0].icon;
+
+  let audioCtx = null;
+  function playTick(isConfirm = false, isError = false) {
+    if (!sfxEnabled) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (isError) {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.22);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+    } else if (isConfirm) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1040, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(380, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(130, audioCtx.currentTime + 0.035);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.045);
+    }
+  }
+
+  function setGachaText(sub, title, modeClass) {
+    gachaSub.textContent = sub;
+    gachaTitle.className = 'gacha-title';
+    gachaTitle.textContent = title;
+    void gachaTitle.offsetWidth;
+    gachaTitle.classList.add(modeClass);
+  }
+
+  function spawnBlueSparks() {
+    sparkLayer.innerHTML = '';
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('div'); s.className = 'spark';
+      const a = (Math.PI * 2 * i) / 20, d = 65 + Math.random() * 75;
+      s.style.setProperty('--tx', `${Math.cos(a) * d}px`);
+      s.style.setProperty('--ty', `${Math.sin(a) * d}px`);
+      sparkLayer.appendChild(s);
+    }
+    setTimeout(() => sparkLayer.innerHTML = '', 700);
+  }
+
+  sfxBtn.addEventListener('click', () => {
+    sfxEnabled = !sfxEnabled;
+    sfxSvg.innerHTML = sfxEnabled
+      ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>`
+      : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
+  });
+
+  function toggleDrawer(force) {
+    if (isSpinning) return;
+    isCollapsed = typeof force === 'boolean' ? force : !isCollapsed;
+    drawerEl.classList.toggle('collapsed', isCollapsed);
+    stageEl.classList.toggle('expanded', isCollapsed);
+    playTick(false);
+  }
+
+  function toggleChat(open) { playTick(false); document.getElementById('chatOverlay').classList.toggle('open', open); }
+  function sendChat() {
+    const inp = document.getElementById('chatInput');
+    if (!inp.value.trim()) return;
+    const body = document.getElementById('chatBody');
+    const text = inp.value.trim();
+    body.innerHTML += `<div class="msg user">${text}</div>`;
+    inp.value = '';
+    setTimeout(() => {
+      const reply = text.toLowerCase().includes('error')
+        ? 'Siap! Kirim nomor WA bot kamu biar langsung dicek & auto-fix.'
+        : 'Sip, pesan masuk ke antrean CHATDAN!';
+      body.innerHTML += `<div class="msg bot">${reply}</div>`;
+      body.scrollTop = body.scrollHeight;
+    }, 350);
+  }
+
+  // ==================== API STATUS & STOP ====================
+  async function fetchServerStatus() {
+    const dot = document.getElementById('srvDot');
+    const txt = document.getElementById('srvTxt');
+    try {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        serverOnline = true;
+        onlineCount = data.onlineCount || 0;
+        liveBots = Array.isArray(data.bots) ? data.bots : [];
+        dot.classList.remove('off');
+        txt.textContent = `${onlineCount} BOT`;
+      } else {
+        throw new Error('offline');
+      }
+    } catch {
+      serverOnline = false;
+      dot.classList.add('off');
+      txt.textContent = 'OFFLINE';
+    }
+  }
+
+  async function stopBotSession(number) {
+    try {
+      const res = await fetch('/api/stop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ number })
+      });
+      const data = await res.json();
+      alert(data.ok ? `Sesi ${number} dihentikan!` : (data.message || 'Gagal stop sesi'));
+      await fetchServerStatus();
+      openFeature('Dashboard');
+    } catch {
+      alert('Gagal terhubung ke /api/stop');
+    }
+  }
+
+  // ==================== PAIRING CODE SLOT MACHINE (4-4 ERROR WARNA) ====================
+  function renderSlotBoxes(text = "--------", mode = "idle") {
+    const chars = text.replace('-', '').padEnd(8, '-').slice(0, 8).split('');
+    return chars.map((ch, i) => `${i === 4 ? '<span class="slot-dash">-</span>' : ''}<div class="slot-box ${mode}" id="sb${i}">${ch}</div>`).join('');
+  }
+
+  function runSlotAnimation(targetWord, isSuccess, theme, finalMsg, onDone) {
+    // Matiin timer hitung mundur lama biar "Siap disalin!" gak nyangkut!
+    clearInterval(slotTimer);
+    clearInterval(cdTimer);
+    clearInterval(pairPollTimer);
+
+    const wrap = document.getElementById('slotWrap');
+    const row = document.getElementById('slotRow');
+    const msgEl = document.getElementById('slotMsg');
+    const btn = document.getElementById('pairActionBtn');
+    const copyBtn = document.getElementById('copyCodeBtn');
+    if (!wrap || !row || !msgEl || !btn) return;
+
+    wrap.className = 'slot-wrap';
+    void wrap.offsetWidth;
+    row.innerHTML = renderSlotBoxes('????????', 'spinning');
+    msgEl.className = 'slot-msg';
+    msgEl.textContent = 'Memutar slot pairing...';
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+    if (copyBtn) copyBtn.style.display = 'none';
+
+    const pool = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const chars = targetWord.replace(/[^A-Za-z0-9]/g, '').padEnd(8, 'X').slice(0, 8).toUpperCase();
+    const lockTimes = [240, 420, 600, 780, 960, 1140, 1380, 1780];
+    const start = performance.now();
+    let lockedCount = 0;
+
+    slotTimer = setInterval(() => {
+      const elapsed = performance.now() - start;
+      for (let i = 0; i < 8; i++) {
+        const el = document.getElementById('sb' + i);
+        if (!el) continue;
+        if (elapsed >= lockTimes[i]) {
+          if (!el.dataset.locked) {
+            el.dataset.locked = '1';
+            el.textContent = chars[i];
+            el.className = `slot-box locked-${isSuccess ? 'ok' : theme}`;
+            lockedCount++;
+            playTick(i === 7 && isSuccess, i === 7 && !isSuccess);
+          }
+        } else {
+          el.textContent = pool[Math.floor(Math.random() * pool.length)];
+        }
+      }
+
+      if (lockedCount >= 8) {
+        clearInterval(slotTimer);
+        if (isSuccess) {
+          wrap.className = 'slot-wrap success';
+          msgEl.className = 'slot-msg ok-tag';
+          cooldownLeft = 60;
+          btn.textContent = 'Minta Lagi';
+          btn.disabled = true;
+          if (copyBtn) copyBtn.style.display = 'inline-flex';
+
+          msgEl.textContent = `Siap disalin! Berlaku ${cooldownLeft} detik`;
+          cdTimer = setInterval(() => {
+            cooldownLeft--;
+            if (cooldownLeft <= 0) {
+              clearInterval(cdTimer);
+              const b = document.getElementById('pairActionBtn');
+              const m = document.getElementById('slotMsg');
+              if (b) { b.disabled = false; b.textContent = 'Minta Code'; }
+              if (m) m.textContent = 'Code kadaluarsa, silakan minta baru.';
+            } else {
+              const m = document.getElementById('slotMsg');
+              if (m) m.textContent = `Siap disalin! Berlaku ${cooldownLeft} detik`;
+            }
+          }, 1000);
+          if (onDone) onDone();
+        } else {
+          wrap.className = `slot-wrap error-${theme}`;
+          msgEl.className = `slot-msg ${theme}-tag`;
+          msgEl.textContent = finalMsg;
+          btn.textContent = 'Coba Lagi';
+          btn.disabled = false;
+          if (copyBtn) copyBtn.style.display = 'none';
+        }
+      }
+    }, 45);
+  }
+
+  function startPairPolling(phone) {
+    clearInterval(pairPollTimer);
+    pairPollTimer = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/status?number=${encodeURIComponent(phone)}`);
+        const d = await res.json();
+        if (d.status === 'connected') {
+          clearInterval(pairPollTimer);
+          clearInterval(cdTimer);
+          const m = document.getElementById('slotMsg');
+          if (m) { m.className = 'slot-msg ok-tag'; m.textContent = '✅ Bot berhasil terhubung!'; }
+          fetchServerStatus();
+        }
+      } catch {}
+    }, 3000);
+  }
+
+  async function requestRealPairing(simType = null) {
+    // Mode simulasi buat ngetes tampilan error 4-4
+    if (simType === 'badnum') return runSlotAnimation('ERRORJIR', false, 'red', 'Nomornya salah, harus mulai 62');
+    if (simType === 'offline') return runSlotAnimation('GAGALJIR', false, 'orange', 'Server bot lagi offline');
+    if (simType === 'full') return runSlotAnimation('COBALAGI', false, 'yellow', 'Slot jadibot lagi penuh');
+    if (simType === 'wait') return runSlotAnimation('COBALAGI', false, 'yellow', `Baru aja minta code, tunggu ${cooldownLeft || 60} detik`);
+
+    const num = (document.getElementById('waNumInput')?.value || '').replace(/\D/g, '');
+    if (!num.startsWith('62') || num.length < 10) {
+      return runSlotAnimation('ERRORJIR', false, 'red', 'Nomornya salah, harus mulai 62');
+    }
+    if (cooldownLeft > 0) {
+      return runSlotAnimation('COBALAGI', false, 'yellow', `Baru aja minta code, tunggu ${cooldownLeft} detik`);
+    }
+
+    const btn = document.getElementById('pairActionBtn');
+    const msgEl = document.getElementById('slotMsg');
+    if (btn) { btn.disabled = true; btn.textContent = 'Menghubungi...'; }
+    if (msgEl) { msgEl.className = 'slot-msg'; msgEl.textContent = 'Menghubungi /api/pair...'; }
+
+    try {
+      const res = await fetch('/api/pair', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ number: num })
+      });
+      const data = await res.json();
+
+      if (res.status >= 500) {
+        return runSlotAnimation('GAGALJIR', false, 'orange', data.message || 'Server bot lagi offline');
+      }
+      if (!res.ok || !data.ok) {
+        const m = (data.message || '').toLowerCase();
+        if (m.includes('penuh') || m.includes('tunggu') || m.includes('limit')) {
+          return runSlotAnimation('COBALAGI', false, 'yellow', data.message || 'Slot penuh / tunggu sebentar');
+        }
+        return runSlotAnimation('ERRORJIR', false, 'red', data.message || 'Gagal meminta pairing code');
+      }
+      if (data.alreadyConnected) {
+        return runSlotAnimation('COBALAGI', false, 'yellow', 'Sesi WA nomor ini sudah aktif!');
+      }
+
+      lastPairCode = String(data.code || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      runSlotAnimation(lastPairCode, true, 'ok', '', () => startPairPolling(num));
+    } catch {
+      runSlotAnimation('GAGALJIR', false, 'orange', 'Gagal terhubung ke server bot');
+    }
+  }
+
+  function copyPairCode() {
+    if (!lastPairCode) return;
+    const fmt = lastPairCode.slice(0, 4) + '-' + lastPairCode.slice(4);
+    navigator.clipboard?.writeText(fmt);
+    playTick(true);
+    const cb = document.getElementById('copyCodeBtn');
+    if (cb) { cb.textContent = 'Tersalin!'; setTimeout(() => cb.textContent = 'Salin Code', 1200); }
+  }
+
+  // ==================== 7 HALAMAN FITUR ====================
+  function openFeature(name) {
+    fvTitle.textContent = name;
+    fvBadge.textContent = serverOnline ? `${onlineCount} Online` : 'Offline';
+
+    if (name === 'Home') {
+      fvBody.innerHTML = `
+        <div class="panel"><h4>Status Server</h4><div class="stat-grid"><div class="stat-box"><div class="stat-val">${onlineCount}</div><div class="stat-lbl">Bot Aktif</div></div><div class="stat-box"><div class="stat-val">50</div><div class="stat-lbl">Max Slot</div></div><div class="stat-box"><div class="stat-val">3534</div><div class="stat-lbl">Port</div></div></div></div>
+        <div class="panel"><h4>Panduan Cepat</h4><div class="row-item"><span>1. Buka menu <b>Jadibot</b></span><span style="color:#79ffa8">Pairing</span></div><div class="row-item"><span>2. Masukkan nomor awalan <b>628</b></span><span style="color:#ffd166">4-4 Slot</span></div><div class="row-item"><span>3. Tautkan di WhatsApp</span><span style="color:#7ef9ff">Auto-Save</span></div></div>`;
+    } else if (name === 'Dashboard') {
+      const listHtml = liveBots.length
+        ? liveBots.map(b => `<div class="row-item"><div><b>${b.sensor || b.number}</b><div style="font-size:10.5px;color:#79ffa8;">${b.status || 'connected'}</div></div><button class="fv-btn alt" onclick="stopBotSession('${b.sensor || b.number}')">Stop</button></div>`).join('')
+        : `<div style="font-size:12px;color:var(--muted);text-align:center;padding:12px;">Belum ada bot aktif atau server offline.</div>`;
+      fvBody.innerHTML = `<div class="panel"><h4>Bot Aktif (/api/status)</h4>${listHtml}<button class="fv-btn" style="width:100%;margin-top:10px;" onclick="fetchServerStatus().then(()=>openFeature('Dashboard'))">Refresh Daftar</button></div>`;
+    } else if (name === 'Jadibot') {
+      fvBody.innerHTML = `
+        <div class="panel">
+          <h4>Pairing Code Slot (/api/pair)</h4>
+          <input class="fv-input" id="waNumInput" type="tel" placeholder="Nomor WA mulai 62 (cth: 628388746957)">
+          <div class="slot-wrap" id="slotWrap">
+            <div class="slot-row" id="slotRow">${renderSlotBoxes('--------')}</div>
+            <div class="slot-msg" id="slotMsg">Masukkan nomor 62xxx lalu klik Minta Code</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="fv-btn" id="pairActionBtn" style="flex:1;" onclick="requestRealPairing()">Minta Code</button>
+            <button class="fv-btn ok" id="copyCodeBtn" style="display:none;" onclick="copyPairCode()">Salin Code</button>
+          </div>
+          <div class="sim-err-row">
+            <span class="sim-chip" onclick="requestRealPairing('badnum')">Tes: ERRO-RJIR</span>
+            <span class="sim-chip" onclick="requestRealPairing('offline')">Tes: GAGA-LJIR</span>
+            <span class="sim-chip" onclick="requestRealPairing('full')">Tes: COBA-LAGI</span>
+            <span class="sim-chip" onclick="requestRealPairing('wait')">Tes: Tunggu 60s</span>
+          </div>
+        </div>`;
+    } else if (name === 'Store') {
+      const plans = [
+        { name: 'FREE', price: 'Rp 0', desc: 'Pairing dasar + menu umum' },
+        { name: 'PREM', price: 'Rp 5K - 10K/bln', desc: 'Self-bot per grup + anti-delay' },
+        { name: 'OWN KEDUA', price: 'Rp 15K - 25K/bln', desc: 'Ganti nama bot & payment sendiri' }
+      ];
+      fvBody.innerHTML = `<div class="panel"><h4>Paket Jadibot</h4>${plans.map(p => `<div class="row-item"><div><b>${p.name}</b><div style="font-size:10.5px;color:var(--muted);">${p.desc}</div></div><a class="fv-btn" target="_blank" href="https://wa.me/628388746957?text=${encodeURIComponent(`Halo Danz, mau order ${p.name}`)}">${p.price}</a></div>`).join('')}</div>`;
+    } else if (name === 'Command') {
+      const cmds = ['.menu', '.allmenu', '.sticker', '.ai', '.ytmp3', '.tiktok', '.hidetag', '.kick', '.jadibot'];
+      fvBody.innerHTML = `<div class="panel"><h4>Katalog Command</h4>${cmds.map(c => `<div class="row-item"><b>${c}</b><button class="fv-btn alt" onclick="navigator.clipboard?.writeText('${c}');playTick(true)">Salin</button></div>`).join('')}</div>`;
+    } else if (name === 'Status') {
+      fvBody.innerHTML = `
+        <div class="panel"><h4>Status Backend</h4><div class="row-item"><span>Host Panel</span><b>node.jkt48node.id</b></div><div class="row-item"><span>Port API</span><b>3534</b></div><div class="row-item"><span>Status Koneksi</span><b style="color:${serverOnline ? '#79ffa8' : '#ff4d6d'}">${serverOnline ? 'ONLINE' : 'OFFLINE'}</b></div><button class="fv-btn" style="width:100%;margin-top:10px;" onclick="fetchServerStatus().then(()=>openFeature('Status'))">Cek Ulang</button></div>`;
+    } else if (name === 'Setting') {
+      fvBody.innerHTML = `
+        <div class="panel"><h4>Pengaturan Bot</h4><div class="row-item"><span>Auto-Read Pesan</span><div class="toggle-sw on" onclick="this.classList.toggle('on')"></div></div><div class="row-item"><span>Welcome Grup</span><div class="toggle-sw on" onclick="this.classList.toggle('on')"></div></div><div class="row-item"><span>Mode Publik</span><div class="toggle-sw on" onclick="this.classList.toggle('on')"></div></div></div>`;
+    }
+    featureView.classList.add('open');
+  }
+  function closeFeature() { playTick(false); featureView.classList.remove('open'); }
+
+  // ==================== RODA & GACHA ====================
+  const itemEls = [];
+  pages.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'wheel-item' + (i === 0 ? ' active' : '');
+    item.innerHTML = `${p.icon}<div class="lbl">${p.name}</div>`;
+    item.style.transform = `rotate(${i * stepAngle}deg) translateY(-${radius}px)`;
+    item.onclick = () => { if (!isSpinning) jumpTo(i); };
+    arcEl.appendChild(item); itemEls.push(item);
+  });
+
+  function getIdx(rot) { return Math.round((((-rot % 360) + 360) % 360) / stepAngle) % total; }
+  function applyCardUI(idx) {
+    const a = pages[idx];
+    document.getElementById('wheelLabel').textContent = a.name;
+    document.getElementById('handleText').textContent = `MENU: ${a.name}`;
+    itemEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+    cardIconWrap.innerHTML = a.icon;
+    document.getElementById('cardTitle').textContent = a.name;
+    document.getElementById('cardDesc').textContent = a.desc;
+  }
+  function animateWheelTo(target, dur, isGacha, done) {
+    if (animId) cancelAnimationFrame(animId);
+    const startR = currentRotation, delta = target - startR, t0 = performance.now();
+    function frame(now) {
+      const t = Math.min((now - t0) / dur, 1), ease = 1 - Math.pow(1 - t, 3.8);
+      currentRotation = startR + delta * ease;
+      arcEl.style.transform = `rotate(${currentRotation}deg)`;
+      if (isGacha) drawerEl.classList.toggle('is-bluring', t < 0.65);
+      const idx = getIdx(currentRotation);
+      if (idx !== lastTickIndex) {
+        lastTickIndex = idx; currentIndex = idx; playTick(false);
+        document.getElementById('wheelLabel').textContent = pages[idx].name;
+        document.getElementById('handleText').textContent = `MENU: ${pages[idx].name}`;
+        itemEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+      }
+      if (t < 1) animId = requestAnimationFrame(frame);
+      else {
+        currentRotation = target; arcEl.style.transform = `rotate(${currentRotation}deg)`;
+        currentIndex = getIdx(currentRotation); drawerEl.classList.remove('is-bluring');
+        applyCardUI(currentIndex); if (done) done();
+      }
+    }
+    animId = requestAnimationFrame(frame);
+  }
+  function rotateWheel(dir) { if (!isSpinning) animateWheelTo(currentRotation - dir * stepAngle, 260, false); }
+  function jumpTo(ti) {
+    if (ti === currentIndex || isSpinning) return;
+    let d = ti - currentIndex; if (d > total / 2) d -= total; if (d < -total / 2) d += total;
+    animateWheelTo(currentRotation - d * stepAngle, 360, false);
+  }
+  function spinRandom() {
+    if (isSpinning) return;
+    if (isCollapsed) toggleDrawer(false);
+    isSpinning = true; spinBtn.disabled = true;
+    setGachaText("GACHA MENU", "ACAK...", "is-rolling");
+    backdropEl.classList.add('active'); stageEl.classList.add('hidden-spin'); drawerEl.classList.add('spin-mode');
+    let ti = Math.floor(Math.random() * total); if (ti === currentIndex) ti = (ti + 1) % total;
+    let d = ti - currentIndex; if (d <= 0) d += total;
+    setTimeout(() => {
+      animateWheelTo(currentRotation - 4 * 360 - d * stepAngle, 2000, true, () => {
+        playTick(true); spawnBlueSparks();
+        setGachaText("HASIL ACAK", `DAPET: ${pages[currentIndex].name.toUpperCase()}!`, "is-win");
+        setTimeout(() => {
+          drawerEl.classList.remove('spin-mode'); backdropEl.classList.remove('active'); stageEl.classList.remove('hidden-spin');
+          isSpinning = false; spinBtn.disabled = false;
+        }, 700);
+      });
+    }, 150);
+  }
+  document.getElementById('openBtn').onclick = () => { playTick(true); openFeature(pages[currentIndex].name); };
+  fetchServerStatus();
+</script>
+</body>
+</html>
